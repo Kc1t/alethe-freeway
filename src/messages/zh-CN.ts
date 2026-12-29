@@ -8,6 +8,7 @@ export const zhCN: Messages = {
   'power.using': '正在使用 {model}。额度用完后，任务会转到下一个模型。',
   'power.starting': '已开启。OpenCode 下次运行时会选择模型。',
   'power.none': '所有允许的模型都已暂停，最早于 {time} 恢复。',
+  'power.empty': '已开启，但 OpenCode 目前没有任何允许的模型。',
   'power.pinned':
     '你的 opencode.json 指定了 {model}，它优先生效。删除其中的 "model" 即可使用此处的选择。',
   'switch.quota': '{time}：{from} 的额度已用完，已转到 {to}。',
@@ -48,6 +49,7 @@ export const zhCN: Messages = {
   'error.opencode_outdated': 'Freeway 需要 OpenCode 2 或更高版本。',
   'error.freeway_file_not_managed':
     'OpenCode 中有一个不是由 Alethe 创建的 alethe-freeway.js。请移走后重试。',
+  'error.freeway_none_private': '目前列表中没有免费模型承诺不会用你的代码训练。',
   'error.core': '此版本的 Alethe 尚不支持 Freeway，请更新 Alethe。',
   'error.unknown': '操作失败：{error}',
   'opencode.install': '获取 OpenCode',

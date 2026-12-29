@@ -1,15 +1,30 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { BUNDLED_CATALOG } from '../catalog'
-import { refresh, reset, start } from '../freeway'
+import { BUNDLED_CATALOG, type Catalog, type Reason } from '../catalog'
+import { getSnapshot, refresh, reset, start, subscribe } from '../freeway'
 import { bindHost } from '../host'
+import type { FreewayStatus } from '../tauri'
 import { createHostMock, DEEPSEEK, HY4, offStatus, PICKLE, runningState } from '../test/host'
 import { Panel } from './Panel'
 
 const nameOf = (ref: string) =>
   BUNDLED_CATALOG.sources.flatMap((source) => source.models).find((model) => model.ref === ref)
     ?.name
+
+const powerSwitch = () => screen.getByRole('switch', { name: 'power.label' })
+const strictSwitch = () => screen.getByRole('switch', { name: 'strict.label' })
+const click = (element: HTMLElement) => act(async () => void fireEvent.click(element))
+
+/** The list GitHub serves, changed the way a test needs. */
+const serve = (patch: Partial<Catalog>) =>
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ ...BUNDLED_CATALOG, updatedAt: '2030-01-01T00:00:00Z', ...patch }),
+    }),
+  )
 
 const modelButton = (ref: string) =>
   screen.getByRole('button', { name: `model.use ${JSON.stringify({ model: nameOf(ref) })}` })
@@ -155,4 +170,136 @@ test('a long source shows the first models and opens the rest on request', async
   await act(async () => void fireEvent.click(more!))
 
   expect(shown()).toBeGreaterThan(before)
+})
+
+test('a click shows at once, before OpenCode runs again and reports it', async () => {
+  const state = runningState()
+  await open(createHostMock(offStatus({ enabled: true, strict: true, state })))
+
+  await click(modelButton(HY4))
+
+  expect(modelButton(HY4)).toHaveAttribute('aria-pressed', 'true')
+  expect(modelButton(DEEPSEEK)).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('status')).toHaveTextContent(/^power\.using/)
+  expect(screen.getByRole('status')).toHaveTextContent(nameOf(HY4)!)
+})
+
+test('private mode never keeps a first choice that may train, whatever was saved before', async () => {
+  const host = createHostMock(
+    offStatus({ enabled: true, strict: true, model: PICKLE, state: runningState() }),
+  )
+  await open(host)
+
+  expect(host.invoke).toHaveBeenCalledWith(
+    'opencode_freeway_enable',
+    expect.objectContaining({ model: null, strict: true }),
+  )
+  expect(modelButton(DEEPSEEK)).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('private mode with no model left on the list refuses to turn on', async () => {
+  serve({
+    sources: BUNDLED_CATALOG.sources.map((source) => ({
+      ...source,
+      models: source.models.map((model) => ({ ...model, training: 'yes' })),
+    })),
+  })
+  const host = createHostMock()
+  await open(host)
+
+  await click(powerSwitch())
+
+  expect(screen.getByRole('alert')).toHaveTextContent('error.freeway_none_private')
+  expect(powerSwitch()).not.toBeChecked()
+  expect(host.invoke).not.toHaveBeenCalledWith('opencode_freeway_enable', expect.anything())
+})
+
+test('the private switch stays where OpenCode is when the change fails', async () => {
+  const host = createHostMock(offStatus({ enabled: true, strict: false, state: runningState() }))
+  await open(host)
+  host.invoke.mockRejectedValueOnce('write_failed:denied')
+
+  await click(strictSwitch())
+
+  expect(strictSwitch()).not.toBeChecked()
+  expect(host.stored.has('strict')).toBe(false)
+  expect(screen.getByRole('alert')).toHaveTextContent('write_failed:denied')
+})
+
+test('a read that began before a click does not undo it on screen', async () => {
+  const host = createHostMock()
+  await open(host)
+  let answer = (_status: FreewayStatus) => {}
+  host.invoke.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)))
+  fireEvent(window, new Event('focus'))
+
+  await click(powerSwitch())
+  const shown: (boolean | undefined)[] = []
+  const stop = subscribe(() => shown.push(getSnapshot().status?.enabled))
+  await act(async () => answer(offStatus()))
+  stop()
+
+  expect(shown).not.toContain(false)
+  expect(powerSwitch()).toBeChecked()
+})
+
+test('the reason of a failed change stays until the person comes back to the window', async () => {
+  const host = createHostMock(offStatus({ enabled: true, state: runningState() }))
+  await open(host)
+  host.invoke.mockRejectedValueOnce('remove_failed:in use')
+  await click(powerSwitch())
+
+  await act(() => refresh())
+  expect(screen.getByRole('alert')).toHaveTextContent('remove_failed:in use')
+
+  await act(async () => void fireEvent(window, new Event('focus')))
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+test('a slow network does not hide the saved private mode', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => {})))
+  const host = createHostMock()
+  host.stored.set('strict', false)
+  bindHost(host.context)
+  void start()
+
+  await act(async () => void render(<Panel />))
+
+  expect(strictSwitch()).not.toBeChecked()
+})
+
+test('with every allowed model paused it says when the first one is back', async () => {
+  const now = Date.now()
+  const spent = Object.fromEntries(
+    [DEEPSEEK, HY4].map((ref) => [ref, { until: now + 3_600_000, reason: 'quota' as const }]),
+  )
+  const state = runningState({ current: null, spent })
+  await open(createHostMock(offStatus({ enabled: true, strict: true, state })))
+  expect(screen.getByRole('status')).toHaveTextContent(/^power\.none .*\d{2}:\d{2}/)
+})
+
+test('a pause that ended while OpenCode was closed is over in the panel too', async () => {
+  const spent = { [DEEPSEEK]: { until: Date.now() - 1, reason: 'quota' as const } }
+  const state = runningState({ current: null, spent })
+  await open(createHostMock(offStatus({ enabled: true, strict: true, state })))
+  expect(screen.getByRole('status')).toHaveTextContent(/^power\.using/)
+})
+
+test('says so when OpenCode has none of the allowed models', async () => {
+  const state = runningState({ current: null, models: [{ ref: PICKLE, name: 'Big Pickle' }] })
+  await open(createHostMock(offStatus({ enabled: true, strict: true, state })))
+  expect(screen.getByRole('status')).toHaveTextContent('power.empty')
+})
+
+test('a screen reader also hears if a model trains on the code and if it is in use', async () => {
+  await open(createHostMock(offStatus({ enabled: true, strict: true, state: runningState() })))
+  expect(modelButton(DEEPSEEK)).toHaveAccessibleDescription('model.current training.no')
+})
+
+test('a reason newer than this plugin is left out instead of showing its key', async () => {
+  serve({
+    sources: BUNDLED_CATALOG.sources.map((source) => ({ ...source, reason: 'later' as Reason })),
+  })
+  await open(createHostMock())
+  expect(screen.queryByText('reason.later')).not.toBeInTheDocument()
 })

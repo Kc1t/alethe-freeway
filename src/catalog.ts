@@ -94,8 +94,10 @@ export function findModel(catalog: Catalog, ref: string): CatalogModel | undefin
   return catalog.sources.flatMap((source) => source.models).find((model) => model.ref === ref)
 }
 
-/** What OpenCode may use, best first. Private mode keeps only models known not to train. */
-export function orderFor(catalog: Catalog, strict: boolean): string[] {
-  if (!strict) return catalog.order
-  return catalog.order.filter((ref) => findModel(catalog, ref)?.training === 'no')
-}
+/** Private mode allows only models known not to train on the code. */
+export const isAllowed = (catalog: Catalog, ref: string, strict: boolean): boolean =>
+  !strict || findModel(catalog, ref)?.training === 'no'
+
+/** What OpenCode may use, best first. */
+export const orderFor = (catalog: Catalog, strict: boolean): string[] =>
+  catalog.order.filter((ref) => isAllowed(catalog, ref, strict))

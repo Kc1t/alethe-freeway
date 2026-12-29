@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { host } from '../host'
+import { en } from '../messages/en'
 import { openInBrowser } from '../tauri'
 import styles from './Panel.module.css'
 import type { ModelRow, SourceView } from './view'
@@ -51,7 +52,10 @@ export function Source({ source, canChoose, clock, onChoose }: Props) {
         )}
         <span className={styles.facts}>{facts.join(' · ')}</span>
       </div>
-      {reason && <p className={styles.quiet}>{t(`reason.${reason}`)}</p>}
+      {/* The list can be newer than this plugin and give a reason it has no words for. */}
+      {reason && `reason.${reason}` in en && (
+        <p className={styles.quiet}>{t(`reason.${reason}`)}</p>
+      )}
       {source.group === 'sure' && source.needsKey && keyUrl && (
         <div className={styles.key}>
           <button type="button" onClick={() => void openInBrowser(keyUrl)}>
@@ -88,6 +92,7 @@ type ModelProps = Omit<Props, 'source'> & { row: ModelRow }
 
 function Model({ row, canChoose, clock, onChoose }: ModelProps) {
   const t = host().useT()
+  const id = useId()
   const about = [t(`training.${row.training}`), ...(row.testedAt ? [] : [t('tested.none')])]
   const state = row.current
     ? t('model.current')
@@ -103,13 +108,20 @@ function Model({ row, canChoose, clock, onChoose }: ModelProps) {
         type="button"
         className={styles.model}
         aria-label={t('model.use', { model: row.name })}
+        aria-describedby={`${id}-state ${id}-about`}
         aria-pressed={row.current}
         disabled={!canChoose || row.blocked || row.missing || row.backAt !== null}
         onClick={() => onChoose(row.ref)}
       >
         <span className={styles.modelName}>{row.name}</span>
-        {state && <span className={styles.modelState}>{state}</span>}
-        <span className={styles.modelAbout}>{about.join(', ')}</span>
+        {state && (
+          <span id={`${id}-state`} className={styles.modelState}>
+            {state}
+          </span>
+        )}
+        <span id={`${id}-about`} className={styles.modelAbout}>
+          {about.join(', ')}
+        </span>
       </button>
     </li>
   )

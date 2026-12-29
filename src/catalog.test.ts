@@ -27,6 +27,16 @@ test('the list shipped with the plugin is valid and only orders models it descri
   }
 })
 
+test('Alethe accepts every model of the list and the length of its order', () => {
+  const refs = BUNDLED_CATALOG.sources.flatMap((source) => source.models).map(({ ref }) => ref)
+  // The limits of `is_model_reference` and `MAX_ORDER` in Alethe's opencode_freeway.rs.
+  for (const ref of refs) {
+    expect(ref).toMatch(/^[\w.:~@-]+\/[\w.:/~@-]+$/)
+    expect(ref.length).toBeLessThanOrEqual(160)
+  }
+  expect(BUNDLED_CATALOG.order.length).toBeLessThanOrEqual(40)
+})
+
 test('private mode keeps only models known not to train', () => {
   const allowed = orderFor(BUNDLED_CATALOG, true)
   expect(allowed.length).toBeGreaterThan(1)

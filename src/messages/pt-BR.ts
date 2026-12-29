@@ -8,6 +8,7 @@ export const ptBR: Messages = {
   'power.using': 'Usando {model}. Quando a cota acabar, a tarefa passa para o próximo.',
   'power.starting': 'Ligado. O OpenCode escolhe o modelo na próxima vez que rodar.',
   'power.none': 'Todos os modelos permitidos estão em pausa. O primeiro volta às {time}.',
+  'power.empty': 'Ligado, mas o OpenCode não tem nenhum dos modelos permitidos agora.',
   'power.pinned':
     'Seu opencode.json pede {model}, e ele vem primeiro. Tire o campo "model" de lá para valer esta escolha.',
   'switch.quota': '{time}: a cota de {from} acabou, passou para {to}.',
@@ -49,6 +50,8 @@ export const ptBR: Messages = {
   'error.opencode_outdated': 'O Freeway precisa do OpenCode 2 ou mais novo.',
   'error.freeway_file_not_managed':
     'Existe um alethe-freeway.js no OpenCode que não foi a Alethe que criou. Tire ele de lá e tente de novo.',
+  'error.freeway_none_private':
+    'Agora nenhum modelo grátis da lista garante que não treina com seu código.',
   'error.core': 'Esta versão da Alethe ainda não tem o Freeway. Atualize a Alethe.',
   'error.unknown': 'Não deu certo: {error}',
   'opencode.install': 'Baixar o OpenCode',

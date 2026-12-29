@@ -27,6 +27,7 @@ export type SourceView = CatalogSource & {
 export function sourceView(
   source: CatalogSource,
   status: FreewayStatus | null,
+  current: string | null,
   strict: boolean,
   now: number,
 ): SourceView {
@@ -37,7 +38,7 @@ export function sourceView(
     const blocked = strict && model.training !== 'no'
     return {
       ...model,
-      current: state?.current === model.ref,
+      current: current === model.ref,
       blocked,
       // Private mode does not even turn some sources on, so nothing is missing there.
       missing: !blocked && state !== null && !available.has(model.ref),
@@ -51,34 +52,57 @@ export function sourceView(
   }
 }
 
+/** Every model a task may run on, best first, the way the OpenCode side ranks them. */
+function candidates(status: FreewayStatus, catalog: Catalog): string[] {
+  const available = status.state?.models.map((model) => model.ref) ?? []
+  const chosen = status.model ? [status.model] : []
+  const wanted = [...chosen, ...orderFor(catalog, status.strict)]
+  const first = wanted.filter((ref) => available.includes(ref))
+  return status.strict ? first : [...first, ...available]
+}
+
+const pausedUntil = (status: FreewayStatus, ref: string): number =>
+  status.state?.spent[ref]?.until ?? 0
+
+/**
+ * The model the next task starts on. OpenCode reports it only while it runs, so its last report may
+ * be older than a click in this panel or than the end of a pause.
+ */
+export function currentModel(
+  status: FreewayStatus | null,
+  catalog: Catalog,
+  now: number,
+): string | null {
+  if (!status?.enabled) return null
+  return candidates(status, catalog).find((ref) => pausedUntil(status, ref) <= now) ?? null
+}
+
 export type Headline =
   | { kind: 'off' }
   | { kind: 'starting' }
   | { kind: 'using'; model: string }
   | { kind: 'pinned'; model: string }
-  | { kind: 'none'; backAt: number | null }
+  | { kind: 'none'; backAt: number }
+  | { kind: 'empty' }
 
 /** The one sentence under the switch. */
 export function headline(
   status: FreewayStatus | null,
   catalog: Catalog,
-  strict: boolean,
-  now: number,
+  current: string | null,
 ): Headline {
   if (!status?.enabled) return { kind: 'off' }
   const { state } = status
   if (!state) return { kind: 'starting' }
-  if (!state.current) {
-    const allowed = orderFor(catalog, strict)
-    const waits = Object.entries(state.spent)
-      .filter(([ref, entry]) => allowed.includes(ref) && entry.until > now)
-      .map(([, entry]) => entry.until)
-    return { kind: 'none', backAt: waits.length > 0 ? Math.min(...waits) : null }
+  if (!current) {
+    const waits = candidates(status, catalog).map((ref) => pausedUntil(status, ref))
+    return waits.length > 0 ? { kind: 'none', backAt: Math.min(...waits) } : { kind: 'empty' }
   }
-  if (state.effective && state.effective !== state.current) {
+  // Both come from the same report, so a click made after it does not look like a pinned model.
+  if (state.current && state.effective && state.effective !== state.current) {
     return { kind: 'pinned', model: state.effective }
   }
-  return { kind: 'using', model: state.current }
+  return { kind: 'using', model: current }
 }
 
 export function recentSwitch(status: FreewayStatus | null, now: number) {

@@ -15,20 +15,25 @@ import { openInBrowser } from '../tauri'
 import styles from './Panel.module.css'
 import { Source } from './Source'
 import { Switch } from './Switch'
-import { headline, modelName, recentSwitch, sourceView } from './view'
+import { currentModel, headline, modelName, recentSwitch, sourceView } from './view'
 
 const POLL_MS = 5_000
 const OPENCODE_DOWNLOAD_URL = 'https://opencode.ai/download'
 const GROUPS: readonly Group[] = ['sure', 'unsure', 'over']
-const KNOWN_ERRORS = ['opencode_missing', 'opencode_outdated', 'freeway_file_not_managed']
+const KNOWN_ERRORS = [
+  'opencode_missing',
+  'opencode_outdated',
+  'freeway_file_not_managed',
+  'freeway_none_private',
+]
 
 /** Keeps the panel in step with OpenCode, which runs on its own, while the panel is open. */
 function useLiveStatus(enabled: boolean): void {
   useEffect(() => {
-    const onFocus = () => void refresh()
-    onFocus()
+    const onFocus = () => void refresh(true)
+    void refresh()
     window.addEventListener('focus', onFocus)
-    const timer = enabled ? window.setInterval(onFocus, POLL_MS) : undefined
+    const timer = enabled ? window.setInterval(() => void refresh(), POLL_MS) : undefined
     return () => {
       window.removeEventListener('focus', onFocus)
       window.clearInterval(timer)
@@ -38,7 +43,10 @@ function useLiveStatus(enabled: boolean): void {
 
 export function Panel() {
   const t = host().useT()
-  const { catalog, status, strict, busy, error } = useSyncExternalStore(subscribe, getSnapshot)
+  const { catalog, status, strict, busy, error, readError } = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+  )
   const enabled = status?.enabled ?? false
   useLiveStatus(enabled)
 
@@ -47,11 +55,14 @@ export function Panel() {
     new Date(at).toLocaleTimeString(host().locale(), { hour: '2-digit', minute: '2-digit' })
   const name = (ref: string) => modelName(catalog, status, ref)
 
-  const line = headline(status, catalog, strict, now)
+  const current = currentModel(status, catalog, now)
+  const line = headline(status, catalog, current)
   const last = recentSwitch(status, now)
   // Before the first click there is nothing wrong yet, but the switch could not work.
   const problem =
-    error ?? (status && status.opencode !== 'ready' ? `opencode_${status.opencode}` : null)
+    error ??
+    readError ??
+    (status && status.opencode !== 'ready' ? `opencode_${status.opencode}` : null)
 
   const describe = (): string => {
     switch (line.kind) {
@@ -59,7 +70,7 @@ export function Panel() {
       case 'pinned':
         return t(`power.${line.kind}`, { model: name(line.model) })
       case 'none':
-        return t('power.none', { time: line.backAt ? clock(line.backAt) : '?' })
+        return t('power.none', { time: clock(line.backAt) })
       default:
         return t(`power.${line.kind}`)
     }
@@ -108,7 +119,7 @@ export function Panel() {
           <Switch
             checked={strict}
             label={t('strict.label')}
-            disabled={busy}
+            disabled={busy || !status}
             onChange={(next) => void setStrict(next)}
           />
         </div>
@@ -123,7 +134,7 @@ export function Panel() {
             .map((source) => (
               <Source
                 key={source.id}
-                source={sourceView(source, status, strict, now)}
+                source={sourceView(source, status, current, strict, now)}
                 canChoose={enabled && !busy}
                 clock={clock}
                 onChoose={(ref) => void chooseModel(ref)}

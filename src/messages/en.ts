@@ -6,6 +6,7 @@ export const en = {
   'power.using': 'Using {model}. When its quota ends, the task moves to the next one.',
   'power.starting': 'On. OpenCode picks the model the next time it runs.',
   'power.none': 'Every allowed model is paused. The first one is back at {time}.',
+  'power.empty': 'On, but OpenCode has none of the allowed models right now.',
   'power.pinned':
     'Your opencode.json asks for {model}, and it comes first. Remove "model" there to use this choice.',
   'switch.quota': '{time}: the quota of {from} ended, moved to {to}.',
@@ -47,6 +48,8 @@ export const en = {
   'error.opencode_outdated': 'Freeway needs OpenCode 2 or newer.',
   'error.freeway_file_not_managed':
     'There is an alethe-freeway.js in OpenCode that Alethe did not write. Move it and try again.',
+  'error.freeway_none_private':
+    'No free model on the list promises not to train on your code right now.',
   'error.core': 'This version of Alethe does not have Freeway yet. Update Alethe.',
   'error.unknown': 'It did not work: {error}',
   'opencode.install': 'Get OpenCode',

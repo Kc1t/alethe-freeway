@@ -1,7 +1,7 @@
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 
 // @ts-expect-error plain JavaScript, so the robot runs without a build step
-import { mergeCatalog, READERS } from './update-catalog.mjs'
+import { mergeCatalog, readLists, READERS } from './update-catalog.mjs'
 
 const NOW = new Date('2027-01-02T03:04:05Z')
 const catalog = {
@@ -20,6 +20,25 @@ const catalog = {
     { id: 'nvidia', name: 'NVIDIA', models: [{ ref: 'nvidia/x', name: 'X', training: 'yes' }] },
   ],
 }
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+/** Answers each address with what `bodyFor` returns; a function runs, so it can fail. */
+function serve(bodyFor: (url: string) => unknown) {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  vi.stubGlobal('fetch', async (url: string) => {
+    const body = bodyFor(url)
+    return { ok: body !== undefined, status: 503, json: async () => JSON.parse(String(body)) }
+  })
+}
+
+const kiloList = (...ids: unknown[]) =>
+  JSON.stringify({
+    data: ids.map((id) => ({ id, name: `${id}`, isFree: true, supported_parameters: ['tools'] })),
+  })
 
 test('drops what is gone, adds what is new and keeps what people wrote', () => {
   const live = {
@@ -78,4 +97,51 @@ test('reads only free models that call tools', () => {
     { id: 'c', name: 'C', isFree: false, supported_parameters: ['tools'] },
   ]
   expect(READERS.kilo.read({ data })).toEqual([{ id: 'a:free', name: 'A', training: 'yes' }])
+})
+
+test('new models do not make up for lost ones: when every id changes, the list is not trusted', () => {
+  const live = { kilo: ['v2/old:free', 'v2/kept:free'].map((id) => ({ id, name: id })) }
+  expect(mergeCatalog(catalog, live, NOW)).toBe(catalog)
+})
+
+test('a router that lists one model twice adds it once, and training on one of them counts', () => {
+  const live = {
+    kilo: [
+      { id: 'old:free', name: 'o' },
+      { id: 'kept:free', name: 'k' },
+      { id: 'new:free', name: 'New', training: 'yes' },
+      { id: 'new:free', name: 'New', training: 'no' },
+    ],
+  }
+  const { models } = mergeCatalog(catalog, live, NOW).sources[0]
+  expect(models.slice(2)).toEqual([{ ref: 'kilo/new:free', name: 'New', training: 'yes' }])
+})
+
+test.each([
+  ['is down', undefined],
+  ['answers with a page', '<!doctype html><p>Maintenance</p>'],
+  ['has no models', '{"data":[]}'],
+  ['changed its format', '{"models":[{"slug":"a"}]}'],
+  ['lost its ids', kiloList(undefined, undefined)],
+])('a source that %s changes nothing', async (_case, body) => {
+  serve((url) => (url === READERS.kilo.url ? body : undefined))
+  expect(mergeCatalog(catalog, await readLists(), NOW)).toBe(catalog)
+})
+
+test('without models.dev the sources that do not need it are still read', async () => {
+  serve((url) => (url === READERS.kilo.url ? kiloList('kept:free', 'new:free') : undefined))
+  const lists = await readLists()
+  expect(lists.kilo).toHaveLength(2)
+  expect(lists.nvidia).toEqual([])
+})
+
+test('a model without a price is not free', () => {
+  const modelsDev = { requesty: { models: { a: { name: 'A', tool_call: true } } } }
+  const read = (price: unknown) =>
+    READERS.requesty.read(
+      { data: [{ id: 'maker/a', input_price: price, output_price: price }] },
+      modelsDev,
+    )
+  expect(read(0)).toHaveLength(1)
+  expect(read(null)).toEqual([])
 })

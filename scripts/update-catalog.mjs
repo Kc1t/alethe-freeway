@@ -8,10 +8,13 @@ const CATALOG = resolve(import.meta.dirname, '../catalog.json')
 const TIMEOUT_MS = 20_000
 const MODELS_DEV_URL = 'https://models.dev/api.json'
 const FREE_SUFFIX = /[:/-]free$/
+/** What Alethe accepts in a model name. */
+const MODEL_ID = /^[\w.:/~@-]+$/
 /** Free on OpenCode without "free" in the name. */
 const ZEN_FREE_WITHOUT_SUFFIX = ['big-pickle']
 
-const isZero = (value) => Number(value) === 0
+/** A price that is not given is not a price of zero, though `Number(null)` says so. */
+const isZero = (value) => value !== null && value !== '' && Number(value) === 0
 const takesTools = (model) => model.supported_parameters?.includes('tools') === true
 
 /** One reader per source: turns its public answer into `{ id, name, training? }`. */
@@ -78,35 +81,45 @@ const cleanName = (name) =>
     .replace(/\s*\(?\bfree\b\)?$/i, '')
     .trim()
 
+/** The models of a source that are still on its list. */
+const stillLive = (source, live) => {
+  const refs = new Set(live.map((model) => `${source.id}/${model.id}`))
+  return source.models.filter(({ ref }) => refs.has(ref))
+}
+
 /** Keeps what people wrote about a model, adds the new ones and drops the ones that are gone. */
-export function mergeModels(sourceId, current, live) {
-  const known = new Map(current.map((model) => [model.ref, model]))
-  const kept = current.filter(({ ref }) => live.some((model) => `${sourceId}/${model.id}` === ref))
-  const added = live
-    .filter((model) => !known.has(`${sourceId}/${model.id}`))
-    .map((model) => ({
-      ref: `${sourceId}/${model.id}`,
-      name: cleanName(model.name),
-      training: model.training ?? 'unknown',
-    }))
+export function mergeModels(source, live) {
+  const known = new Set(source.models.map(({ ref }) => ref))
+  const added = new Map()
+  for (const model of live) {
+    const ref = `${source.id}/${model.id}`
+    if (known.has(ref)) continue
+    const name = cleanName(String(model.name ?? model.id))
+    // Keyed by ref: a router may list one model once for each company that runs it.
+    added.set(ref, { ref, name, training: model.training ?? 'unknown' })
+  }
   // A source that starts training on what it receives must leave private mode the same day.
   const worse = new Set(
-    live.filter((model) => model.training === 'yes').map((model) => `${sourceId}/${model.id}`),
+    live.filter((model) => model.training === 'yes').map((model) => `${source.id}/${model.id}`),
   )
-  return [...kept, ...added].map((model) =>
+  return [...stillLive(source, live), ...added.values()].map((model) =>
     worse.has(model.ref) ? { ...model, training: 'yes' } : model,
   )
 }
 
-/** A list that failed, or lost more than half of its models at once, is not trusted. */
-export const isSuspicious = (current, live) => live.length === 0 || live.length * 2 < current.length
+/**
+ * A list that failed, or lost more than half of its models at once, is not trusted. New models do
+ * not make up for lost ones: when every id changes, the format changed.
+ */
+export const isSuspicious = (source, live) =>
+  live.length === 0 || stillLive(source, live).length * 2 < source.models.length
 
 /** Applies every list that can be trusted. The other sources stay as they were. */
 export function mergeCatalog(catalog, liveBySource, now) {
   const sources = catalog.sources.map((source) => {
     const live = liveBySource[source.id]
-    if (!live || isSuspicious(source.models, live)) return source
-    return { ...source, models: mergeModels(source.id, source.models, live) }
+    if (!live || isSuspicious(source, live)) return source
+    return { ...source, models: mergeModels(source, live) }
   })
   const refs = new Set(sources.flatMap((source) => source.models.map((model) => model.ref)))
   const next = { ...catalog, order: catalog.order.filter((ref) => refs.has(ref)), sources }
@@ -120,25 +133,34 @@ async function fetchJson(url) {
   return response.json()
 }
 
+/** Reads every list. One that fails, or has no usable model, comes back empty. */
+export async function readLists() {
+  // Only two readers need it: without it they fail by themselves and the others go on.
+  const modelsDev = await fetchJson(MODELS_DEV_URL).catch((error) => {
+    console.warn(`models.dev: ${error.message}`)
+  })
+  const lists = Object.entries(READERS).map(async ([id, { url, read }]) => {
+    try {
+      const live = read(await fetchJson(url), modelsDev)
+      return [id, live.filter((model) => typeof model.id === 'string' && MODEL_ID.test(model.id))]
+    } catch (error) {
+      console.warn(`${id}: ${error.message}`)
+      return [id, []]
+    }
+  })
+  return Object.fromEntries(await Promise.all(lists))
+}
+
 async function main() {
   const catalog = JSON.parse(readFileSync(CATALOG, 'utf8'))
-  const modelsDev = await fetchJson(MODELS_DEV_URL)
-  const lists = await Promise.all(
-    Object.entries(READERS).map(async ([id, { url, read }]) => {
-      try {
-        return [id, read(await fetchJson(url), modelsDev)]
-      } catch (error) {
-        console.warn(`${id}: kept as it was (${error.message})`)
-        return [id, []]
-      }
-    }),
-  )
-  const next = mergeCatalog(catalog, Object.fromEntries(lists), new Date())
-  for (const [id, live] of lists) {
-    const { models } = catalog.sources.find((source) => source.id === id)
-    console.log(`${id}: ${live.length} free models`)
-    if (!isSuspicious(models, live)) continue
-    console.error(`${id}: had ${models.length} models, kept as it was. Check the source.`)
+  const lists = await readLists()
+  const next = mergeCatalog(catalog, lists, new Date())
+  for (const source of catalog.sources) {
+    const live = lists[source.id]
+    if (!live) continue
+    console.log(`${source.id}: ${live.length} free models`)
+    if (!isSuspicious(source, live)) continue
+    console.error(`${source.id}: had ${source.models.length} models, kept as it was. Check it.`)
     // The run turns red so someone looks; the other sources are still saved.
     process.exitCode = 1
   }
