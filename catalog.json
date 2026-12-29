@@ -8,6 +8,7 @@
     "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
     "opencode/big-pickle",
     "kilo/kilo-auto/free",
+    "freellmapi/auto",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "opencode/iceman-free",
     "opencode/mimo-v2.6-flash-free",
@@ -157,6 +158,21 @@
           "ref": "kilo/stealth/glyph-cluster",
           "name": "Glyph Cluster",
           "training": "yes"
+        }
+      ]
+    },
+    {
+      "id": "freellmapi",
+      "name": "FreeLLMAPI",
+      "group": "sure",
+      "access": "local",
+      "reason": "ownRouter",
+      "docsUrl": "https://github.com/tashfeenahmed/freellmapi",
+      "models": [
+        {
+          "ref": "freellmapi/auto",
+          "name": "FreeLLMAPI Auto",
+          "training": "unknown"
         }
       ]
     },

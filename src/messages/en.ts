@@ -5,7 +5,7 @@ export const en = {
   'power.off': 'One click: OpenCode starts using free models, with no account and no key.',
   'power.using': 'Using {model}. When its quota ends, the task moves to the next one.',
   'power.starting': 'On. OpenCode picks the model the next time it runs.',
-  'power.none': 'Every allowed model is paused. The first one is back at {time}.',
+  'power.none': 'Every allowed model is paused. The next try is at {time}.',
   'power.empty': 'On, but OpenCode has none of the allowed models right now.',
   'power.pinned':
     'Your opencode.json asks for {model}, and it comes first. Remove "model" there to use this choice.',
@@ -21,9 +21,10 @@ export const en = {
   'group.over': 'No longer free',
   'access.none': 'No account',
   'access.key': 'Free key',
+  'access.local': 'On your computer',
   'model.use': 'Use {model}',
   'model.current': 'In use',
-  'model.back': 'Back at {time}',
+  'model.back': 'Tries again at {time}',
   'model.missing': 'Not in your OpenCode yet',
   'training.no': 'Does not train on your code',
   'training.yes': 'May train on your code',
@@ -44,6 +45,8 @@ export const en = {
   'reason.paidNow': 'The free plan ended.',
   'reason.closed': 'The service closed.',
   'reason.oneRequest': 'Without a key it answers once and then stops.',
+  'reason.ownRouter':
+    'Your own router of free keys. Set it up in OpenCode and it steps in when the others run out.',
   'error.opencode_missing': 'OpenCode is not installed.',
   'error.opencode_outdated': 'Freeway needs OpenCode 2 or newer.',
   'error.freeway_file_not_managed':

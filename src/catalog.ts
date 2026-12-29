@@ -12,6 +12,7 @@ export type Reason =
   | 'paidNow'
   | 'closed'
   | 'oneRequest'
+  | 'ownRouter'
 
 export type CatalogModel = { ref: string; name: string; training: Training; testedAt?: string }
 
@@ -19,7 +20,8 @@ export type CatalogSource = {
   id: string
   name: string
   group: Group
-  access: 'none' | 'key'
+  /** `local` is a router that the person runs and has set up in OpenCode. */
+  access: 'none' | 'key' | 'local'
   reason?: Reason
   keyUrl?: string
   docsUrl?: string

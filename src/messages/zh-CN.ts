@@ -7,7 +7,7 @@ export const zhCN: Messages = {
   'power.off': '一键开启：OpenCode 将使用免费模型，无需账号和密钥。',
   'power.using': '正在使用 {model}。额度用完后，任务会转到下一个模型。',
   'power.starting': '已开启。OpenCode 下次运行时会选择模型。',
-  'power.none': '所有允许的模型都已暂停，最早于 {time} 恢复。',
+  'power.none': '所有允许的模型都已暂停，下次尝试时间为 {time}。',
   'power.empty': '已开启，但 OpenCode 目前没有任何允许的模型。',
   'power.pinned':
     '你的 opencode.json 指定了 {model}，它优先生效。删除其中的 "model" 即可使用此处的选择。',
@@ -22,9 +22,10 @@ export const zhCN: Messages = {
   'group.over': '不再免费',
   'access.none': '无需账号',
   'access.key': '免费密钥',
+  'access.local': '在你的电脑上',
   'model.use': '使用 {model}',
   'model.current': '使用中',
-  'model.back': '{time} 恢复',
+  'model.back': '{time} 重试',
   'model.missing': '你的 OpenCode 中尚未提供',
   'training.no': '不会用你的代码训练',
   'training.yes': '可能用你的代码训练',
@@ -45,6 +46,7 @@ export const zhCN: Messages = {
   'reason.paidNow': '免费方案已结束。',
   'reason.closed': '该服务已关闭。',
   'reason.oneRequest': '没有密钥时只响应一次。',
+  'reason.ownRouter': '你自己的免费密钥路由器。在 OpenCode 中配置后，其他来源用完时会由它接替。',
   'error.opencode_missing': '未安装 OpenCode。',
   'error.opencode_outdated': 'Freeway 需要 OpenCode 2 或更高版本。',
   'error.freeway_file_not_managed':

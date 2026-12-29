@@ -7,7 +7,7 @@ export const ptBR: Messages = {
   'power.off': 'Um clique e o OpenCode passa a usar modelos grátis, sem conta e sem chave.',
   'power.using': 'Usando {model}. Quando a cota acabar, a tarefa passa para o próximo.',
   'power.starting': 'Ligado. O OpenCode escolhe o modelo na próxima vez que rodar.',
-  'power.none': 'Todos os modelos permitidos estão em pausa. O primeiro volta às {time}.',
+  'power.none': 'Todos os modelos permitidos estão em pausa. A próxima tentativa é às {time}.',
   'power.empty': 'Ligado, mas o OpenCode não tem nenhum dos modelos permitidos agora.',
   'power.pinned':
     'Seu opencode.json pede {model}, e ele vem primeiro. Tire o campo "model" de lá para valer esta escolha.',
@@ -23,9 +23,10 @@ export const ptBR: Messages = {
   'group.over': 'Acabou',
   'access.none': 'Sem conta',
   'access.key': 'Chave grátis',
+  'access.local': 'No seu computador',
   'model.use': 'Usar {model}',
   'model.current': 'Em uso',
-  'model.back': 'Volta às {time}',
+  'model.back': 'Tenta de novo às {time}',
   'model.missing': 'Ainda não está no seu OpenCode',
   'training.no': 'Não treina com seu código',
   'training.yes': 'Pode treinar com seu código',
@@ -46,6 +47,8 @@ export const ptBR: Messages = {
   'reason.paidNow': 'O plano grátis acabou.',
   'reason.closed': 'O serviço foi encerrado.',
   'reason.oneRequest': 'Sem chave, responde uma vez e para.',
+  'reason.ownRouter':
+    'Seu próprio roteador de chaves grátis. Configure no OpenCode e ele entra quando os outros acabam.',
   'error.opencode_missing': 'O OpenCode não está instalado.',
   'error.opencode_outdated': 'O Freeway precisa do OpenCode 2 ou mais novo.',
   'error.freeway_file_not_managed':
