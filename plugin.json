@@ -1,0 +1,26 @@
+{
+  "id": "alethe.freeway",
+  "name": "Freeway",
+  "version": "0.1.0",
+  "apiVersion": 3,
+  "kind": "ui",
+  "description": "Free AI models for OpenCode, turned on with one click.",
+  "entry": "main.js",
+  "styles": "styles.css",
+  "capabilities": ["ui.sidebarTab", "invoke:opencode_freeway_*", "invoke:open_in_browser"],
+  "activation": ["onStartupFinished"],
+  "contributes": {
+    "views": [
+      {
+        "id": "freeway",
+        "container": "rightSidebar",
+        "title": "Freeway",
+        "titleKey": "plugin.alethe.freeway.tab",
+        "panelTitleKey": "plugin.alethe.freeway.title",
+        "icon": "plug",
+        "order": 40
+      }
+    ]
+  },
+  "spec": {}
+}

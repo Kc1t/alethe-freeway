@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-29T18:12:56.885Z",
+  "order": [
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/hy4-flash-free",
+    "opencode/muse-ember-1.1-free",
+    "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
+    "opencode/big-pickle",
+    "kilo/kilo-auto/free",
+    "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "opencode/iceman-free",
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/nemotron-3.5-super-vl-free",
+    "opencode/flint-v1.1-free",
+    "opencode/nemotron-3.5-lightning-free"
+  ],
+  "sources": [
+    {
+      "id": "opencode",
+      "name": "OpenCode Zen",
+      "group": "sure",
+      "access": "none",
+      "docsUrl": "https://opencode.ai/docs/console/models/#free-models",
+      "models": [
+        {
+          "ref": "opencode/deepseek-v4.1-flash-free",
+          "name": "DeepSeek V4.1 Flash",
+          "training": "no",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/hy4-flash-free",
+          "name": "Hy4.1 Flash",
+          "training": "no",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/muse-ember-1.1-free",
+          "name": "Muse Ember 1.1",
+          "training": "no",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/big-pickle",
+          "name": "Big Pickle",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/iceman-free",
+          "name": "Iceman",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/mimo-v2.6-flash-free",
+          "name": "MiMo V2.6 Flash",
+          "training": "unknown",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/flint-v1.1-free",
+          "name": "Flint 1.1",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/nemotron-3.5-super-vl-free",
+          "name": "Nemotron 3.5 Super VL",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "opencode/nemotron-3.5-lightning-free",
+          "name": "Nemotron 3.5 Lightning",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo Gateway",
+      "group": "sure",
+      "access": "none",
+      "docsUrl": "https://kilo.ai/docs/gateway/usage-and-billing",
+      "models": [
+        {
+          "ref": "kilo/kilo-auto/free",
+          "name": "Kilo Auto Free",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "kilo/nvidia/nemotron-3.5-super-vl:free",
+          "name": "Nemotron 3.5 Super VL",
+          "training": "yes",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "kilo/upstage/solar-mini-4-5-free",
+          "name": "Solar Mini 4.5",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/prime-intellect/intellect-4:free",
+          "name": "INTELLECT-4",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/~recursive/flint-latest:free",
+          "name": "Flint Latest",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/recursive/flint-v1.1:free",
+          "name": "Flint 1.1",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/scaledown/toolcall:free",
+          "name": "Toolcall",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/liquid/lfm-3-1.7b:free",
+          "name": "LFM3-1.7B",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/particle-ai/particle-1:free",
+          "name": "Particle-1",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "Nemotron 3 Nano Omni",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/openrouter/free",
+          "name": "OpenRouter Free Models Router",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/reflection/beam-contributor",
+          "name": "Beam 1.0 Contributor",
+          "training": "yes"
+        },
+        {
+          "ref": "kilo/stealth/glyph-cluster",
+          "name": "Glyph Cluster",
+          "training": "yes"
+        }
+      ]
+    },
+    {
+      "id": "orcarouter",
+      "name": "OrcaRouter",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://www.orcarouter.ai",
+      "reason": "smallRequests",
+      "limits": {
+        "perMinute": 10,
+        "perDay": 50
+      },
+      "models": [
+        {
+          "ref": "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
+          "name": "DeepSeek V4.1 Flash",
+          "training": "unknown",
+          "testedAt": "2026-12-29"
+        },
+        {
+          "ref": "orcarouter/z-ai/glm-5.3-flash-free",
+          "name": "GLM 5.3 Flash",
+          "training": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://openrouter.ai/settings/keys",
+      "limits": {
+        "perMinute": 20,
+        "perDay": 50
+      },
+      "models": [
+        {
+          "ref": "openrouter/z-ai/glm-5.3:free",
+          "name": "GLM 5.3",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/google/gemma-4-31b-it:free",
+          "name": "Gemma 4 31B",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+          "name": "Nemotron 3.5 Super VL",
+          "training": "yes"
+        },
+        {
+          "ref": "openrouter/prime-intellect/intellect-4:free",
+          "name": "INTELLECT-4",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/~recursive/flint-latest:free",
+          "name": "Flint Latest",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/recursive/flint-v1.1:free",
+          "name": "Flint 1.1",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/scaledown/toolcall:free",
+          "name": "Toolcall",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/liquid/lfm-3-1.7b:free",
+          "name": "LFM3-1.7B",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/particle-ai/particle-1:free",
+          "name": "Particle-1",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/~z-ai/glm-latest:free",
+          "name": "GLM Latest",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+          "name": "Nemotron 3 Ultra",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "Nemotron 3 Nano Omni",
+          "training": "unknown"
+        },
+        {
+          "ref": "openrouter/google/gemma-4-26b-a4b-it:free",
+          "name": "Gemma 4 26B A4B",
+          "training": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://build.nvidia.com",
+      "models": [
+        {
+          "ref": "nvidia/z-ai/glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/moonshotai/kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/minimaxai/minimax-m3.1-flash",
+          "name": "MiniMax M3.1 Flash",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "name": "Nemotron 3 Nano Omni",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "name": "Nemotron 3 Ultra 550B A55B",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+          "name": "Nemotron 3.5 Bolt E4B",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+          "name": "Nemotron 3.5 Lightning 30B A3B",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "name": "Nemotron 3.5 Super VL 120B A12B",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/poolside/laguna-xs-2.1",
+          "name": "Laguna XS 2.1",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/qwen/qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/stepfun-ai/step-5-preview",
+          "name": "Step 5 Preview",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/thinkingmachines/inkling-2-mini",
+          "name": "Inkling 2 Mini",
+          "training": "yes"
+        },
+        {
+          "ref": "nvidia/thinkingmachines/inkling-2-small",
+          "name": "Inkling 2 Small",
+          "training": "yes"
+        }
+      ]
+    },
+    {
+      "id": "requesty",
+      "name": "Requesty",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://app.requesty.ai",
+      "limits": {
+        "perMinute": 20,
+        "perDay": 200
+      },
+      "models": [
+        {
+          "ref": "requesty/gemma-4-31b-it",
+          "name": "Gemma 4 31B",
+          "training": "no"
+        },
+        {
+          "ref": "requesty/nemotron-3.5-lightning-30b-a3b",
+          "name": "Nemotron 3.5 Lightning",
+          "training": "yes"
+        },
+        {
+          "ref": "requesty/nemotron-3-ultra-550b-a55b",
+          "name": "Nemotron 3 Ultra 550B A55B",
+          "training": "yes"
+        },
+        {
+          "ref": "requesty/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
+          "training": "yes"
+        }
+      ]
+    },
+    {
+      "id": "blockrun",
+      "name": "BlockRun",
+      "group": "unsure",
+      "access": "none",
+      "reason": "noCapacity",
+      "docsUrl": "https://blockrun.ai/free",
+      "limits": {
+        "perMinute": 10,
+        "perHour": 100
+      },
+      "models": []
+    },
+    {
+      "id": "google",
+      "name": "Gemini API",
+      "group": "unsure",
+      "access": "key",
+      "reason": "mayBill",
+      "docsUrl": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "models": []
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "group": "unsure",
+      "access": "key",
+      "reason": "smallQuota",
+      "docsUrl": "https://console.groq.com/docs/rate-limits",
+      "limits": {
+        "perMinute": 10,
+        "perDay": 100
+      },
+      "models": []
+    },
+    {
+      "id": "zai",
+      "name": "Z.ai",
+      "group": "unsure",
+      "access": "key",
+      "reason": "slow",
+      "docsUrl": "https://docs.z.ai/guides/overview/pricing",
+      "models": []
+    },
+    {
+      "id": "ollama-cloud",
+      "name": "Ollama Cloud",
+      "group": "over",
+      "access": "key",
+      "reason": "paidNow",
+      "docsUrl": "https://ollama.com/pricing",
+      "models": []
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral API",
+      "group": "over",
+      "access": "key",
+      "reason": "paidNow",
+      "docsUrl": "https://mistral.ai/pricing",
+      "models": []
+    },
+    {
+      "id": "github-models",
+      "name": "GitHub Models",
+      "group": "over",
+      "access": "key",
+      "reason": "closed",
+      "docsUrl": "https://docs.github.com/en/github-models",
+      "models": []
+    },
+    {
+      "id": "ovhcloud",
+      "name": "OVHcloud",
+      "group": "over",
+      "access": "none",
+      "reason": "oneRequest",
+      "docsUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+      "models": []
+    }
+  ]
+}
