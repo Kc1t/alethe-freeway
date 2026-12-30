@@ -15,10 +15,11 @@ import { Problem } from './Problem'
 import { SourcePage } from './SourcePage'
 import { SourceStatus } from './SourceStatus'
 import { useFreeway, type Freeway } from './useFreeway'
-import { search } from './view'
+import { search, type SourceView } from './view'
 
 const WIDTH = 1040
-const GROUPS: readonly Group[] = ['sure', 'unsure', 'over']
+/** The groups of providers that a word sets apart, below the ones to count on. */
+const APART: readonly Group[] = ['unsure', 'over']
 
 /** The window with every combo, model and source, for whoever wants more than the panel shows. */
 export function Details() {
@@ -28,10 +29,18 @@ export function Details() {
   const [term, setTerm] = useState('')
   // Each page starts from its top and without what was open in the one before.
   const [visit, setVisit] = useState(0)
-  const searching = term.trim() !== ''
+  const name = term.trim().toLowerCase()
+  const searching = name !== ''
   const showsModels = searching || page.kind === 'models'
   const models = modelsFor(active)
   const found = search(models, term)
+  const listed = searching
+    ? sources.filter(
+        (source) =>
+          source.name.toLowerCase().includes(name) ||
+          found.some(({ sourceId }) => sourceId === source.id),
+      )
+    : sources
 
   const open = (next: Page) => {
     setTerm('')
@@ -75,37 +84,14 @@ export function Details() {
                 <span className={styles.count}>{models.length}</span>
               </button>
             </section>
-            {GROUPS.map((group) => {
-              const name = term.trim().toLowerCase()
-              const members = sources.filter(
-                (source) =>
-                  source.group === group &&
-                  (!searching ||
-                    source.name.toLowerCase().includes(name) ||
-                    found.some(({ sourceId }) => sourceId === source.id)),
-              )
-              if (members.length === 0) return null
-              return (
-                <section key={group} aria-label={t(`group.${group}`)}>
-                  <h3>{t(`group.${group}`)}</h3>
-                  {members.map(({ id, name, state }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className={styles.page}
-                      aria-current={
-                        !searching && page.kind === 'source' && page.id === id ? 'page' : undefined
-                      }
-                      onClick={() => open({ kind: 'source', id })}
-                    >
-                      <Logo mark={sourceMark(id)} name={name} />
-                      <span>{name}</span>
-                      <SourceStatus state={state} freeway={freeway} />
-                    </button>
-                  ))}
-                </section>
-              )
-            })}
+            {listed.length > 0 && (
+              <Sources
+                sources={listed}
+                current={!searching && page.kind === 'source' ? page.id : undefined}
+                freeway={freeway}
+                onOpen={open}
+              />
+            )}
           </div>
         </nav>
         <div className={styles.content} key={searching ? 'search' : visit} data-scroller>
@@ -157,6 +143,49 @@ function Combos({ freeway, page, onOpen }: PageProps) {
         <Logo icon="plus" name="" />
         <span>{t('combo.new')}</span>
       </button>
+    </section>
+  )
+}
+
+type SourcesProps = {
+  sources: SourceView[]
+  current?: string
+  freeway: Freeway
+  onOpen: (page: Page) => void
+}
+
+function Sources({ sources, current, freeway, onOpen }: SourcesProps) {
+  const { t } = freeway
+  const list = (wanted: Group) =>
+    sources
+      .filter(({ group }) => group === wanted)
+      .map(({ id, name, state }) => (
+        <button
+          key={id}
+          type="button"
+          className={styles.page}
+          aria-current={id === current ? 'page' : undefined}
+          onClick={() => onOpen({ kind: 'source', id })}
+        >
+          <Logo mark={sourceMark(id)} name={name} />
+          <span>{name}</span>
+          <SourceStatus state={state} freeway={freeway} />
+        </button>
+      ))
+  return (
+    <section aria-label={t('source.group')}>
+      <h3>{t('source.group')}</h3>
+      {list('sure')}
+      {APART.map((group) => {
+        const members = list(group)
+        if (members.length === 0) return null
+        return (
+          <div key={group} role="group" aria-label={t(`group.${group}`)}>
+            <h4>{t(`group.${group}`)}</h4>
+            {members}
+          </div>
+        )
+      })}
     </section>
   )
 }

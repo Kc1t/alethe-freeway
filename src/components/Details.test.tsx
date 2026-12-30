@@ -110,12 +110,15 @@ test('a source shows its limits, its models and its own page', async () => {
   expect(host.invoke).toHaveBeenCalledWith('open_in_browser', { target: docsUrl ?? keyUrl })
 })
 
-test('every source is there, also the ones that are uncertain or no longer free', async () => {
+test('every provider is in one list, with the uncertain and the no longer free apart', async () => {
   await openCombo(running())
-  for (const group of ['sure', 'unsure', 'over'] as const) {
-    const names = BUNDLED_CATALOG.sources.filter((source) => source.group === group)
-    const listed = within(nav().getByRole('region', { name: `group.${group}` }))
-    expect(listed.getAllByRole('button')).toHaveLength(names.length)
+  const { sources } = BUNDLED_CATALOG
+  const providers = within(nav().getByRole('region', { name: 'source.group' }))
+  expect(providers.getAllByRole('button')).toHaveLength(sources.length)
+  for (const group of ['unsure', 'over'] as const) {
+    const apart = within(providers.getByRole('group', { name: `group.${group}` }))
+    const members = sources.filter((source) => source.group === group)
+    expect(apart.getAllByRole('button')).toHaveLength(members.length)
   }
 })
 

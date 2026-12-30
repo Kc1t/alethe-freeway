@@ -20,6 +20,8 @@ const PATHS = {
   remove: 'M18 6 6 18M6 6l12 12',
   search: 'M11 3a8 8 0 1 1 0 16 8 8 0 0 1 0-16M21 21l-4.3-4.3',
   settings: 'M20 7h-9M14 17H5M17 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6M7 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6',
+  share:
+    'M18 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6M6 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6M18 16a3 3 0 1 1 0 6 3 3 0 0 1 0-6M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98',
 }
 
 export type IconName = keyof typeof PATHS

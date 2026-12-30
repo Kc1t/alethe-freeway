@@ -1,29 +1,45 @@
+/* Has no box of its own, so the menu lines up with the end of the whole row of tools. */
 .share {
-  display: grid;
-  gap: 10px;
+  display: contents;
 }
 
-.share h3 {
+/* The looks of a dropdown of Alethe. */
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  width: min(300px, 100cqi);
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.menu h3 {
   font-size: 12px;
   font-weight: 600;
 }
 
-.fields {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.menu p {
+  font-size: 11px;
 }
 
-.fields input {
-  flex: 1 1 240px;
-  width: auto;
+.menu [type='submit'] {
+  justify-self: end;
 }
 
-.fields button {
-  height: 32px;
-  padding-block: 0;
-}
-
-.share .problem {
+.menu .problem {
   color: var(--status-waiting);
+}
+
+:global([data-visual-style='clean']) .menu {
+  border-color: var(--border);
+  border-radius: var(--clean-popover-radius);
+  box-shadow: var(--clean-shadow);
+  transform-origin: top right;
+  animation: var(--clean-popover-animation);
 }

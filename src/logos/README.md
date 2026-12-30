@@ -3,12 +3,12 @@
 Each file is named after a source of `catalog.json` or the company that made a model. They are
 trademarks of their owners and only say where a model comes from.
 
-| Files                                                                        | Where from                                                            |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `ovhcloud`, `xiaomi`                                                         | [simple-icons](https://github.com/simple-icons/simple-icons), CC0 1.0 |
-| `blockrun`, `orcarouter`, `prime-intellect`, `requesty`, `thinking-machines` | the site of each one                                                  |
-| `freellmapi`                                                                 | [its repository](https://github.com/tashfeenahmed/freellmapi), MIT    |
-| the others                                                                   | [lobe-icons](https://github.com/lobehub/lobe-icons), MIT, below       |
+| Files                                                                                                       | Where from                                                            |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `ovhcloud`, `xiaomi`                                                                                        | [simple-icons](https://github.com/simple-icons/simple-icons), CC0 1.0 |
+| `blockrun`, `dahl`, `dl`, `freeinference`, `orcarouter`, `prime-intellect`, `requesty`, `thinking-machines` | the site of each one                                                  |
+| `freellmapi`                                                                                                | [its repository](https://github.com/tashfeenahmed/freellmapi), MIT    |
+| the others                                                                                                  | [lobe-icons](https://github.com/lobehub/lobe-icons), MIT, below       |
 
 ```
 MIT License

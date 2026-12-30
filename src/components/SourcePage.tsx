@@ -15,7 +15,7 @@ import { ModelTable, UseModel } from './ModelTable'
 import type { Freeway } from './useFreeway'
 import type { SourceView } from './view'
 
-const LIMITS = ['perMinute', 'perHour', 'perDay'] as const
+const LIMITS = ['perMinute', 'perHour', 'perDay', 'perWeek'] as const
 
 type Props = {
   source: SourceView
@@ -33,17 +33,14 @@ export function SourcePage({ source, freeway, combo, onOpen }: Props) {
   const { id, name, group, access, limits, reason, rows, state } = source
   const page = source.docsUrl ?? source.keyUrl
   const needsKey = state.kind === 'needsKey'
-  // What is no longer free has no access or limits worth reading, only the reason.
-  const facts =
-    group === 'over'
-      ? []
-      : [
-          t(`access.${access}`),
-          ...LIMITS.flatMap((key) =>
-            limits?.[key] ? [t(`limits.${key}`, { count: limits[key] })] : [],
-          ),
-          ...(rows.length > 0 && !rows.some(({ testedAt }) => testedAt) ? [t('tested.none')] : []),
-        ]
+  // The list can be newer than this plugin and give a reason it has no words for.
+  const why = reason && `reason.${reason}` in en ? t(`reason.${reason}`) : undefined
+  const isOver = group === 'over'
+  const facts = [
+    t(`access.${access}`),
+    ...LIMITS.flatMap((key) => (limits?.[key] ? [t(`limits.${key}`, { count: limits[key] })] : [])),
+    ...(rows.length > 0 && !rows.some(({ testedAt }) => testedAt) ? [t('tested.none')] : []),
+  ]
 
   return (
     <>
@@ -51,7 +48,8 @@ export function SourcePage({ source, freeway, combo, onOpen }: Props) {
         <Logo size="tile" mark={sourceMark(id)} name={name} />
         <div className={styles.title}>
           <h2>{name}</h2>
-          <p>{facts.length > 0 ? facts.join(' · ') : t(`group.${group}`)}</p>
+          {/* What is no longer free has no access or limits worth reading. */}
+          <p>{isOver ? (why ?? t('group.over')) : facts.join(' · ')}</p>
         </div>
         {page && (
           <Button type="button" size="sm" onClick={() => void openPage(page)}>
@@ -60,8 +58,7 @@ export function SourcePage({ source, freeway, combo, onOpen }: Props) {
           </Button>
         )}
       </header>
-      {/* The list can be newer than this plugin and give a reason it has no words for. */}
-      {reason && `reason.${reason}` in en && <p>{t(`reason.${reason}`)}</p>}
+      {!isOver && why && <p>{why}</p>}
       {takesKey(source) &&
         (needsKey || changesKey ? (
           <div className={styles.key}>

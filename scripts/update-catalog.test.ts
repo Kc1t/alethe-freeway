@@ -177,3 +177,43 @@ test('a model without a price is not free', () => {
   expect(read(0)).toHaveLength(1)
   expect(read(null)).toEqual([])
 })
+
+test('a source that Alethe has to know first loses models by itself, but gains none', () => {
+  const dahl = {
+    id: 'dahl',
+    name: 'Dahl',
+    models: [
+      { ref: 'dahl/kept', name: 'Kept', training: 'unknown', context: 9 },
+      { ref: 'dahl/gone', name: 'Gone', training: 'unknown', context: 9 },
+    ],
+  }
+  const before = { ...catalog, order: [], sources: [dahl] }
+  const live = { dahl: READERS.dahl.read({ data: [{ id: 'kept' }, { id: 'new' }] }) }
+  expect(mergeCatalog(before, live, NOW).sources[0].models).toEqual([dahl.models[0]])
+})
+
+test('a source without a public list gives what models.dev has at price zero', async () => {
+  const model = (id: string, input: number | undefined, tool_call = true) => ({
+    [id]: { id, name: id.toUpperCase(), tool_call, cost: { input, output: input } },
+  })
+  const models = {
+    ...model('free', 0),
+    ...model('paid', 1),
+    ...model('unpriced', undefined),
+    ...model('talks', 0, false),
+  }
+  serve((url) => (url.includes('models.dev') ? JSON.stringify({ zai: { models } }) : undefined))
+  expect((await readLists()).zai).toEqual([{ id: 'free', name: 'FREE', training: 'no' }])
+})
+
+test('AMD gives what can run an agent: neither decision models nor tiny ones', () => {
+  const ids = ['Qwen4-35B-A3B', 'MiniCPM5-2B', 'Clef']
+  const known = { name: 'Known', tool_call: true }
+  const modelsDev = {
+    'amd-tokenlab': { models: { 'Qwen4-35B-A3B': known, 'MiniCPM5-2B': known } },
+  }
+  const list = { models: ids.map((id) => ({ id })) }
+  expect(READERS['amd-tokenlab'].read(list, modelsDev)).toEqual([
+    { id: 'Qwen4-35B-A3B', name: 'Known' },
+  ])
+})

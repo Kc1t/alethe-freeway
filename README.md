@@ -14,17 +14,17 @@ Free AI models for [OpenCode](https://opencode.ai), turned on with one click in
   combo or a single model, in the panel or in the model menu of OpenCode, where a combo created as
   "My combo" is `freeway/my-combo`.
 - **Community combos.** **New combo** lists what other people use: look inside, copy with one click and
-  change what you want. **Share** sends yours.
+  change what you want. The share icon of a combo sends yours.
 - **Private mode, on by default.** Only models whose provider says it does not train on your code.
-- **Everything in one window.** Your combos and every model of every source, with its context size,
+- **Everything in one window.** Your combos and every model of every provider, with its context size,
   whether it sees images and what happens to your code.
-- **A list you can trust.** Every source is under Working, Uncertain or No longer free. A robot checks
-  the public lists every day.
+- **A list you can trust.** Providers that are uncertain or no longer free are listed apart, each with
+  the reason. A robot checks the public lists every day.
 - **Made for delegation.** Let Claude or Codex plan and OpenCode do the work: workers that Alethe
   starts without naming a model use the free one, and the planner sees which combo and model that is.
   A chat with OpenCode can plan too.
 
-Freeway does not share, resell or store keys. For a source that needs a free key, such as NVIDIA,
+Freeway does not share, resell or store keys. For a provider that needs a free key, such as NVIDIA,
 click **Set up key** and paste it: it goes straight to OpenCode, which keeps it on your computer.
 
 ## Requirements
@@ -44,7 +44,7 @@ A `model` in your own `opencode.json` comes first, and paid models are never rep
 | Capability                  | Why                                                               |
 | --------------------------- | ----------------------------------------------------------------- |
 | `ui.sidebarTab`             | the panel in the right sidebar                                    |
-| `ui.modal`                  | the window with the combos, every source and every model          |
+| `ui.modal`                  | the window with the combos, every provider and every model        |
 | `invoke:opencode_freeway_*` | turning free models on and off, and saving a free key in OpenCode |
 | `invoke:open_in_browser`    | opening the page that creates a free key or sends a combo         |
 
@@ -53,19 +53,19 @@ A `model` in your own `opencode.json` comes first, and paid models are never rep
 Your code goes from OpenCode straight to the provider of the model in use. With private mode off,
 some of those providers keep what you send and train on it: do not use it with client code. The panel
 downloads `catalog.json` and `combos.json` from this repository. Inside OpenCode, Freeway downloads the
-public model lists of OpenCode and Kilo. **Share** sends nothing by itself: it opens GitHub with the
+public model lists of OpenCode and Kilo. Sharing sends nothing by itself: it opens GitHub with the
 name, the description and the models of the combo, never a key, and you confirm there.
 
 ## The model list
 
 [`catalog.json`](catalog.json) is what the panel shows. `scripts/update-catalog.mjs` adds and removes
-models from the public lists; people decide the group of a source, the order and what is known about
-training. To suggest a source, open an issue with the page that states its free limits.
+models from the public lists; people decide the group of a provider, the order and what is known about
+training. To suggest a provider, open an issue with the page that states its free limits.
 
 ## Community combos
 
-[`combos.json`](combos.json) is the list under **New combo**. To add yours, open it in Freeway and click
-**Share**. GitHub opens a new issue with everything filled in:
+[`combos.json`](combos.json) is the list under **New combo**. To add yours, open it in Freeway and use
+the share icon. GitHub opens a new issue with everything filled in:
 
 ```json
 {

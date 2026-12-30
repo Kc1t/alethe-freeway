@@ -424,9 +424,11 @@ test('the page of the combo that takes over from a single model says so', async 
 
 describe('sharing', () => {
   const share = () => button('combo.share')
+  const about = () => details().queryByLabelText<HTMLInputElement>('share.about')
   const opened = (host: HostMock) =>
     host.invoke.mock.calls.filter(([command]) => command === 'open_in_browser')
   const send = () => act(async () => void fireEvent.submit(details().getByLabelText('share.about')))
+  const press = (element: Element) => act(async () => void fireEvent.pointerDown(element))
 
   test('opens GitHub with the combo filled in, and no key goes along', async () => {
     const host = running()
@@ -444,7 +446,51 @@ describe('sharing', () => {
       title: 'share.opened',
       body: 'share.openedAbout',
     })
-    expect(details().queryByLabelText('share.about')).not.toBeInTheDocument()
+    expect(about()).not.toBeInTheDocument()
+    expect(share()).toHaveFocus()
+  })
+
+  test('opens under its button and goes away with a second click or a press outside', async () => {
+    await openWork(running())
+    expect(share()).toHaveAttribute('aria-expanded', 'false')
+
+    await click(share())
+    expect(share()).toHaveAttribute('aria-expanded', 'true')
+    expect(about()).toHaveFocus()
+    await press(about()!)
+    expect(about()).toBeInTheDocument()
+
+    await press(share())
+    await click(share())
+    expect(about()).not.toBeInTheDocument()
+
+    await click(share())
+    const outside = details().getByRole('heading', { name: 'Work' })
+    outside.addEventListener('pointerdown', (event) => event.stopPropagation())
+    await press(outside)
+    expect(about()).not.toBeInTheDocument()
+  })
+
+  test('takes Escape for itself and goes away when the focus moves on', async () => {
+    const closes = vi.fn()
+    document.addEventListener('keydown', closes)
+    await openWork(running())
+    await click(share())
+    await key(about()!, 'Escape')
+    expect(about()).not.toBeInTheDocument()
+    expect(share()).toHaveFocus()
+    expect(closes).not.toHaveBeenCalled()
+
+    await key(share(), 'Escape')
+    expect(closes).toHaveBeenCalledOnce()
+    document.removeEventListener('keydown', closes)
+
+    await click(share())
+    await act(async () => button('share.open').focus())
+    expect(about()).toBeInTheDocument()
+    await act(async () => button('combo.delete').focus())
+    expect(about()).not.toBeInTheDocument()
+    expect(button('combo.delete')).toHaveFocus()
   })
 
   test('gives the link when the browser does not open', async () => {

@@ -1,6 +1,7 @@
 /* The page of a combo, and its signs in the list of pages. */
 
 .tools {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -75,14 +76,9 @@
   padding-block: 0;
 }
 
-.box,
 .settings {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
-}
-
-.box {
-  padding: 10px 12px;
 }
 
 .end {

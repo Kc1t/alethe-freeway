@@ -12,6 +12,13 @@ const FREE_SUFFIX = /[:/-]free$/
 const MODEL_ID = /^[\w.:/~@-]+$/
 /** Free on OpenCode without "free" in the name. */
 const ZEN_FREE_WITHOUT_SUFFIX = ['big-pickle']
+/** Under ten billion parameters, which is too little to run a coding agent. */
+const TINY = /-\dB$/i
+/**
+ * OpenCode does not know these: Alethe's `alethe-freeway.js` tells it their models. So the robot
+ * drops a model of theirs that is gone, and people add a new one in both places.
+ */
+const DEFINED_BY_ALETHE = ['dahl', 'freeinference']
 
 /** A price that is not given is not a price of zero, though `Number(null)` says so. */
 const isZero = (value) => value !== null && value !== '' && Number(value) === 0
@@ -20,6 +27,14 @@ const takesTools = (model) => model.supported_parameters?.includes('tools') === 
 const gatewayFacts = (model) => ({
   context: model.context_length,
   images: model.architecture?.input_modalities?.includes('image'),
+})
+
+/** For a source without a public list of its own: what models.dev has at price zero. */
+const freeOnModelsDev = (source, training) => ({
+  read: (_list, modelsDev) =>
+    Object.values(modelsDev[source].models)
+      .filter(({ cost, tool_call }) => tool_call && isZero(cost?.input) && isZero(cost?.output))
+      .map(({ id, name }) => ({ id, name, training })),
 })
 
 /** One reader per source: its public answer as `{ id, name, training?, context?, images? }`. */
@@ -79,6 +94,32 @@ export const READERS = {
         .filter(({ id }) => modelsDev.requesty.models[id]?.tool_call)
         .map((model) => ({ ...model, name: modelsDev.requesty.models[model.id].name })),
   },
+  'amd-tokenlab': {
+    // It has decision models too, and does not say which ones call tools.
+    url: 'https://notebooks.amd.com/tokenlab/api/public/models',
+    read: ({ models }, modelsDev) =>
+      models.flatMap(({ id }) => {
+        const known = modelsDev['amd-tokenlab'].models[id]
+        return known?.tool_call && !TINY.test(id) ? [{ id, name: known.name }] : []
+      }),
+  },
+  dahl: {
+    url: 'https://inference.dahl.global/v1/models',
+    read: ({ data }) => data.map(({ id }) => ({ id })),
+  },
+  freeinference: {
+    url: 'https://freeinference.org/v1/models',
+    read: ({ data }) =>
+      data
+        .filter((model) => model.supported_features?.includes('tools'))
+        .map((model) => ({
+          id: model.id,
+          context: model.context_length,
+          images: model.input_modalities?.includes('image'),
+        })),
+  },
+  reflection: freeOnModelsDev('reflection', 'yes'),
+  zai: freeOnModelsDev('zai', 'no'),
 }
 
 const cleanName = (name) =>
@@ -109,7 +150,7 @@ export function mergeModels(source, live) {
     const ref = `${source.id}/${model.id}`
     const { context, images } = model
     facts.set(ref, { ...(context && { context }), ...(images !== undefined && { images }) })
-    if (known.has(ref)) continue
+    if (known.has(ref) || DEFINED_BY_ALETHE.includes(source.id)) continue
     const name = cleanName(String(model.name ?? model.id))
     // Keyed by ref: a router may list one model once for each company that runs it.
     added.set(ref, { ref, name, training: model.training ?? 'unknown' })
@@ -153,13 +194,13 @@ async function fetchJson(url) {
 
 /** Reads every list. One that fails, or has no usable model, comes back empty. */
 export async function readLists() {
-  // Only two readers need it: without it they fail by themselves and the others go on.
+  // The readers that need it fail by themselves without it, and the others go on.
   const modelsDev = await fetchJson(MODELS_DEV_URL).catch((error) => {
     console.warn(`models.dev: ${error.message}`)
   })
   const lists = Object.entries(READERS).map(async ([id, { url, read }]) => {
     try {
-      const live = read(await fetchJson(url), modelsDev)
+      const live = read(url && (await fetchJson(url)), modelsDev)
       const known = modelsDev?.[id]?.models
       return [
         id,

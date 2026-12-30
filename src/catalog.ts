@@ -13,6 +13,10 @@ export type Reason =
   | 'closed'
   | 'oneRequest'
   | 'ownRouter'
+  | 'oneTime'
+  | 'allocate'
+  | 'research'
+  | 'beta'
 
 export type CatalogModel = {
   ref: string
@@ -34,7 +38,8 @@ export type CatalogSource = {
   reason?: Reason
   keyUrl?: string
   docsUrl?: string
-  limits?: { perMinute?: number; perHour?: number; perDay?: number }
+  /** In requests. The one per week is an estimate: its source counts tokens. */
+  limits?: { perMinute?: number; perHour?: number; perDay?: number; perWeek?: number }
   models: CatalogModel[]
 }
 

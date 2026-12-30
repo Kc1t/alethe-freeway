@@ -32,7 +32,7 @@ type Props = {
 export function ComboPage({ combo, freeway, onOpen }: Props) {
   const { Button } = host().components
   const { t, busy, status, active, chosen, catalog, community } = freeway
-  const [asks, setAsks] = useState<'name' | 'delete' | 'share' | null>(null)
+  const [asks, setAsks] = useState<'name' | 'delete' | null>(null)
   const [announced, setAnnounced] = useState('')
   useEscape(asks !== null, () => setAsks(null))
 
@@ -67,7 +67,6 @@ export function ComboPage({ combo, freeway, onOpen }: Props) {
   const skips = rows.some(({ state }) => state.kind === 'needsKey')
   // OpenCode may have free models that our list does not know, and nobody else could use those.
   const sharable = refs.filter((ref) => findModel(catalog, ref))
-  const isThere = isShared(community, sharable)
 
   const tool = (icon: IconName, label: string, onClick: () => void) => (
     <button
@@ -122,23 +121,19 @@ export function ComboPage({ combo, freeway, onOpen }: Props) {
             </Button>
           </div>
         )}
-        {(asks === null || asks === 'share') && (
+        {asks === null && (
           <div className={styles.tools}>
             {order && tool('edit', t('combo.rename'), () => setAsks('name'))}
             {rows.length > 0 && tool('copy', t('combo.copy'), () => copyCombo(combo, refs))}
-            {order && tool('delete', t('combo.delete'), () => setAsks('delete'))}
             {order && sharable.length > 0 && (
-              <Button
-                type="button"
-                size="sm"
-                aria-expanded={asks === 'share'}
-                title={isThere ? t('share.isThere') : undefined}
-                disabled={isThere}
-                onClick={() => setAsks(asks === 'share' ? null : 'share')}
-              >
-                {t('combo.share')}
-              </Button>
+              <ShareCombo
+                name={name}
+                models={sharable}
+                isThere={isShared(community, sharable)}
+                freeway={freeway}
+              />
             )}
+            {order && tool('delete', t('combo.delete'), () => setAsks('delete'))}
             {status?.enabled && isActive && !chosen ? (
               <span className={styles.inUse}>{t('now.using')}</span>
             ) : (
@@ -155,16 +150,6 @@ export function ComboPage({ combo, freeway, onOpen }: Props) {
           </div>
         )}
       </header>
-      {asks === 'share' && (
-        <div className={styles.box}>
-          <ShareCombo
-            name={name}
-            models={sharable}
-            freeway={freeway}
-            onClose={() => setAsks(null)}
-          />
-        </div>
-      )}
       <div className={styles.settings}>
         <WaitLimit combo={combo} freeway={freeway} />
         <PrivateMode combo={combo} freeway={freeway} />

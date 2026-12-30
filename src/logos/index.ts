@@ -13,18 +13,20 @@ const MONO = [
   'opencode',
   'ovhcloud',
   'prime-intellect',
+  'reflection',
   'thinking-machines',
   'zai',
 ]
 
 /** Sources whose file has another name. */
 const SOURCE_FILES: Record<string, string> = {
+  'amd-tokenlab': 'amd',
   google: 'gemini',
   'github-models': 'github',
   'ollama-cloud': 'ollama',
 }
 
-/** Who made a model, by its name: not every source puts the maker in the id. */
+/** Who made a model, by its name in lower case: not every source puts the maker in the id. */
 const MAKERS: readonly (readonly [RegExp, string])[] = [
   [/deepseek/, 'deepseek'],
   [/\/hy\d/, 'hunyuan'],
@@ -42,6 +44,7 @@ const MAKERS: readonly (readonly [RegExp, string])[] = [
   [/solar/, 'upstage'],
   [/intellect-\d/, 'prime-intellect'],
   [/lfm/, 'liquid'],
+  [/beam/, 'reflection'],
   [/gemma/, 'google'],
   [/kilo-auto/, 'kilo'],
   [/openrouter\/free/, 'openrouter'],
@@ -57,5 +60,7 @@ function markOf(file: string | undefined): Mark | null {
 
 export const sourceMark = (id: string): Mark | null => markOf(SOURCE_FILES[id] ?? id)
 
-export const modelMark = (ref: string): Mark | null =>
-  markOf(MAKERS.find(([name]) => name.test(ref))?.[1])
+export const modelMark = (ref: string): Mark | null => {
+  const name = ref.toLowerCase()
+  return markOf(MAKERS.find(([maker]) => maker.test(name))?.[1])
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T12:56:46.000Z",
+  "updatedAt": "2026-12-30T18:06:02.607Z",
   "order": [
     "opencode/deepseek-v4.1-flash-free",
     "opencode/hy4-flash-free",
@@ -98,6 +98,13 @@
           "testedAt": "2026-12-29",
           "context": 262144,
           "images": false
+        },
+        {
+          "ref": "opencode/crux-alpha-free",
+          "name": "Crux Alpha",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
         }
       ]
     },
@@ -507,6 +514,202 @@
       ]
     },
     {
+      "id": "dl",
+      "name": "dl.new",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://dl.new/keys",
+      "docsUrl": "https://dl.new/free",
+      "limits": {
+        "perWeek": 100
+      },
+      "models": [
+        {
+          "ref": "dl/deepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash",
+          "training": "no",
+          "context": 262144,
+          "images": true
+        }
+      ]
+    },
+    {
+      "id": "dahl",
+      "name": "Dahl",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://inference.dahl.global/account",
+      "reason": "allocate",
+      "docsUrl": "https://inference.dahl.global/docs/tokens/",
+      "models": [
+        {
+          "ref": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731",
+          "name": "DeepSeek V4 Flash",
+          "training": "unknown",
+          "context": 400000,
+          "images": false
+        },
+        {
+          "ref": "dahl/zai-org/GLM-5.3-Flash",
+          "name": "GLM 5.3 Flash",
+          "training": "unknown",
+          "context": 400000,
+          "images": false
+        },
+        {
+          "ref": "dahl/MiniMaxAI/MiniMax-M2.7",
+          "name": "MiniMax M2.7",
+          "training": "unknown",
+          "context": 180000,
+          "images": false
+        }
+      ]
+    },
+    {
+      "id": "amd-tokenlab",
+      "name": "AMD Token Lab",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://notebooks.amd.com/tokenlab",
+      "reason": "oneTime",
+      "limits": {
+        "perMinute": 30
+      },
+      "models": [
+        {
+          "ref": "amd-tokenlab/DeepSeek-V4-Flash",
+          "name": "DeepSeek V4 Flash 0731",
+          "training": "unknown",
+          "context": 1048576,
+          "images": false
+        },
+        {
+          "ref": "amd-tokenlab/DeepSeek-V4.1-Flash",
+          "name": "DeepSeek V4.1 Flash",
+          "training": "unknown",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "amd-tokenlab/Gemma-4-31B-IT",
+          "name": "Gemma 4 31B IT",
+          "training": "unknown",
+          "context": 262144,
+          "images": true
+        },
+        {
+          "ref": "amd-tokenlab/MiniCPM-V-4.7-35B-A3B",
+          "name": "MiniCPM-V 4.7 35B-A3B",
+          "training": "unknown",
+          "context": 262144,
+          "images": true
+        },
+        {
+          "ref": "amd-tokenlab/Qwen3.8-27B",
+          "name": "Qwen3.8 27B",
+          "training": "unknown",
+          "context": 262144,
+          "images": true
+        },
+        {
+          "ref": "amd-tokenlab/Qwen4-35B-A3B",
+          "name": "Qwen4 35B-A3B",
+          "training": "unknown",
+          "context": 1048576,
+          "images": true
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://platform.reflection.ai",
+      "reason": "beta",
+      "docsUrl": "https://reflection.ai/legal/beta-pricing-information",
+      "models": [
+        {
+          "ref": "reflection/Beam-1.0-501B-A23B",
+          "name": "Beam 1.0 501B A23B",
+          "training": "yes",
+          "context": 1048576,
+          "images": false
+        }
+      ]
+    },
+    {
+      "id": "freeinference",
+      "name": "FreeInference",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://freeinference.org",
+      "reason": "research",
+      "docsUrl": "https://doc.freeinference.org/models",
+      "models": [
+        {
+          "ref": "freeinference/glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "training": "yes",
+          "context": 1000000,
+          "images": true
+        },
+        {
+          "ref": "freeinference/deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "training": "yes",
+          "context": 1000000,
+          "images": false
+        },
+        {
+          "ref": "freeinference/qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "freeinference/qwen3.6-35b",
+          "name": "Qwen3.6 35B",
+          "training": "yes",
+          "context": 262144,
+          "images": true
+        }
+      ]
+    },
+    {
+      "id": "zai",
+      "name": "Z.ai",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://z.ai/manage-apikey/apikey-list",
+      "reason": "slow",
+      "docsUrl": "https://docs.z.ai/guides/overview/pricing",
+      "models": [
+        {
+          "ref": "zai/glm-4.6v-flash",
+          "name": "GLM-4.6V-Flash",
+          "training": "no",
+          "context": 131072,
+          "images": true
+        },
+        {
+          "ref": "zai/glm-4.7-flash",
+          "name": "GLM-4.7-Flash",
+          "training": "no",
+          "context": 202752,
+          "images": false
+        },
+        {
+          "ref": "zai/glm-4.5-flash",
+          "name": "GLM-4.5-Flash",
+          "training": "no",
+          "context": 131072,
+          "images": false
+        }
+      ]
+    },
+    {
       "id": "blockrun",
       "name": "BlockRun",
       "group": "unsure",
@@ -539,15 +742,6 @@
         "perMinute": 10,
         "perDay": 100
       },
-      "models": []
-    },
-    {
-      "id": "zai",
-      "name": "Z.ai",
-      "group": "unsure",
-      "access": "key",
-      "reason": "slow",
-      "docsUrl": "https://docs.z.ai/guides/overview/pricing",
       "models": []
     },
     {
