@@ -46,5 +46,7 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     setupFiles: ['src/test/setup.ts'],
+    // The tables are slow to search in jsdom, more so on a busy machine.
+    testTimeout: 20_000,
   },
 }))

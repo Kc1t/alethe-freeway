@@ -1,0 +1,233 @@
+.table {
+  width: 100%;
+  /* Each cell keeps its own line, so the line goes along with a row that moves. */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.table :is(th, td) {
+  height: 36px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--fg-muted);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.table :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 30px;
+  background: var(--bg-elevated);
+  color: var(--fg-faint);
+  font-size: 11px;
+}
+
+.table .number {
+  font-variant-numeric: tabular-nums;
+}
+
+.sees {
+  display: grid;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* The name takes what the other columns leave, and is the only one that may be cut. */
+.table th:first-child {
+  width: 100%;
+  max-width: 0;
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+}
+
+.place {
+  flex: none;
+  width: 16px;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 26px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--fg-faint);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--fg);
+}
+
+.handle:disabled {
+  cursor: default;
+}
+
+.table[data-dragging] {
+  user-select: none;
+}
+
+.table[data-dragging] :is(.handle, tr) {
+  cursor: grabbing;
+}
+
+/* Only while dragging: at the drop the rows are already where they look. */
+.table[data-dragging] tbody tr:not([data-held]) {
+  transition: transform 140ms ease;
+}
+
+.table tr[data-held] {
+  position: relative;
+  z-index: 1;
+}
+
+.table tr[data-held] > * {
+  border-bottom-color: transparent;
+  background: var(--surface-card-selected);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group button > :first-child,
+  .table[data-dragging] tbody tr:not([data-held]) {
+    transition: none;
+  }
+}
+
+/* The name of a source, with its models one step in. */
+.table .group > * {
+  height: 34px;
+  color: var(--fg);
+}
+
+.group button[aria-expanded] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group button > :first-child {
+  flex: none;
+  color: var(--fg-faint);
+  transition: transform 120ms ease;
+}
+
+.group button[aria-expanded='true'] > :first-child {
+  transform: rotate(90deg);
+}
+
+.group button:hover > :first-child {
+  color: var(--fg);
+}
+
+.count {
+  color: var(--fg-faint);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.group ~ tr > th:first-child {
+  padding-left: 21px;
+}
+
+.names {
+  display: grid;
+  min-width: 0;
+}
+
+.names > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.under {
+  display: none;
+  color: var(--fg-muted);
+  font-size: 11px;
+}
+
+.table
+  tr:is(
+    [data-state='blocked'],
+    [data-state='needsKey'],
+    [data-state='noTools'],
+    [data-state='missing']
+  )
+  .model {
+  opacity: 0.55;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A small window lets go of what matters least. */
+@container (max-width: 700px) {
+  .table .extra {
+    display: none;
+  }
+}
+
+@container (max-width: 600px) {
+  .table .number {
+    display: none;
+  }
+}
+
+/* The source goes under the name: it tells two alike apart, and says whose key is missing. */
+@container (max-width: 500px) {
+  .table .source {
+    display: none;
+  }
+
+  .under {
+    display: block;
+  }
+
+  .table tbody :is(th, td) {
+    height: 44px;
+  }
+}

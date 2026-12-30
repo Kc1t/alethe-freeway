@@ -1,13 +1,16 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T18:12:56.885Z",
+  "updatedAt": "2026-12-30T12:56:46.000Z",
   "order": [
     "opencode/deepseek-v4.1-flash-free",
     "opencode/hy4-flash-free",
     "opencode/muse-ember-1.1-free",
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
     "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
-    "opencode/big-pickle",
+    "openrouter/z-ai/glm-5.3:free",
+    "requesty/gemma-4-31b-it",
     "kilo/kilo-auto/free",
+    "opencode/big-pickle",
     "freellmapi/auto",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "opencode/iceman-free",
@@ -28,55 +31,173 @@
           "ref": "opencode/deepseek-v4.1-flash-free",
           "name": "DeepSeek V4.1 Flash",
           "training": "no",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 200000,
+          "images": true
         },
         {
           "ref": "opencode/hy4-flash-free",
           "name": "Hy4.1 Flash",
           "training": "no",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 1048576,
+          "images": true
         },
         {
           "ref": "opencode/muse-ember-1.1-free",
           "name": "Muse Ember 1.1",
           "training": "no",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 1048576,
+          "images": true
         },
         {
           "ref": "opencode/big-pickle",
           "name": "Big Pickle",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 200000,
+          "images": false
         },
         {
           "ref": "opencode/iceman-free",
           "name": "Iceman",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "opencode/mimo-v2.6-flash-free",
           "name": "MiMo V2.6 Flash",
           "training": "unknown",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 200000,
+          "images": true
         },
         {
           "ref": "opencode/flint-v1.1-free",
           "name": "Flint 1.1",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "opencode/nemotron-3.5-super-vl-free",
           "name": "Nemotron 3.5 Super VL",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "opencode/nemotron-3.5-lightning-free",
           "name": "Nemotron 3.5 Lightning",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 262144,
+          "images": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "group": "sure",
+      "access": "key",
+      "keyUrl": "https://build.nvidia.com",
+      "models": [
+        {
+          "ref": "nvidia/z-ai/glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "training": "yes",
+          "context": 1000000,
+          "images": true
+        },
+        {
+          "ref": "nvidia/moonshotai/kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "nvidia/minimaxai/minimax-m3.1-flash",
+          "name": "MiniMax M3.1 Flash",
+          "training": "yes",
+          "context": 262144,
+          "images": true
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "name": "Nemotron 3 Nano Omni",
+          "training": "yes",
+          "context": 256000,
+          "images": true
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+          "name": "Nemotron 3 Ultra 550B A55B",
+          "training": "yes",
+          "context": 1000000,
+          "images": false
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+          "name": "Nemotron 3.5 Bolt E4B",
+          "training": "yes",
+          "context": 65536,
+          "images": false
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+          "name": "Nemotron 3.5 Lightning 30B A3B",
+          "training": "yes",
+          "context": 1048576,
+          "images": false
+        },
+        {
+          "ref": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "name": "Nemotron 3.5 Super VL 120B A12B",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "nvidia/poolside/laguna-xs-2.1",
+          "name": "Laguna XS 2.1",
+          "training": "yes",
+          "context": 262144,
+          "images": false
+        },
+        {
+          "ref": "nvidia/qwen/qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "nvidia/stepfun-ai/step-5-preview",
+          "name": "Step 5 Preview",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
+        },
+        {
+          "ref": "nvidia/thinkingmachines/inkling-2-mini",
+          "name": "Inkling 2 Mini",
+          "training": "yes",
+          "context": 1048576,
+          "images": false
+        },
+        {
+          "ref": "nvidia/thinkingmachines/inkling-2-small",
+          "name": "Inkling 2 Small",
+          "training": "yes",
+          "context": 1048576,
+          "images": true
         }
       ]
     },
@@ -91,73 +212,101 @@
           "ref": "kilo/kilo-auto/free",
           "name": "Kilo Auto Free",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 256000,
+          "images": false
         },
         {
           "ref": "kilo/nvidia/nemotron-3.5-super-vl:free",
           "name": "Nemotron 3.5 Super VL",
           "training": "yes",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 1000000,
+          "images": true
         },
         {
           "ref": "kilo/upstage/solar-mini-4-5-free",
           "name": "Solar Mini 4.5",
-          "training": "yes"
+          "training": "yes",
+          "context": 524288,
+          "images": false
         },
         {
           "ref": "kilo/prime-intellect/intellect-4:free",
           "name": "INTELLECT-4",
-          "training": "yes"
+          "training": "yes",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "kilo/~recursive/flint-latest:free",
           "name": "Flint Latest",
-          "training": "yes"
+          "training": "yes",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "kilo/recursive/flint-v1.1:free",
           "name": "Flint 1.1",
-          "training": "yes"
+          "training": "yes",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "kilo/scaledown/toolcall:free",
           "name": "Toolcall",
-          "training": "yes"
+          "training": "yes",
+          "context": 1000000,
+          "images": false
         },
         {
           "ref": "kilo/liquid/lfm-3-1.7b:free",
           "name": "LFM3-1.7B",
-          "training": "yes"
+          "training": "yes",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "kilo/particle-ai/particle-1:free",
           "name": "Particle-1",
-          "training": "yes"
+          "training": "yes",
+          "context": 1048576,
+          "images": true
         },
         {
           "ref": "kilo/nvidia/nemotron-3.5-lightning:free",
           "name": "Nemotron 3.5 Lightning",
-          "training": "yes"
+          "training": "yes",
+          "context": 1000000,
+          "images": false
         },
         {
           "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "name": "Nemotron 3 Nano Omni",
-          "training": "yes"
+          "training": "yes",
+          "context": 256000,
+          "images": true
         },
         {
           "ref": "kilo/openrouter/free",
           "name": "OpenRouter Free Models Router",
-          "training": "yes"
+          "training": "yes",
+          "context": 200000,
+          "images": true
         },
         {
           "ref": "kilo/reflection/beam-contributor",
           "name": "Beam 1.0 Contributor",
-          "training": "yes"
+          "training": "yes",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "kilo/stealth/glyph-cluster",
           "name": "Glyph Cluster",
-          "training": "yes"
+          "training": "yes",
+          "context": 256000,
+          "images": false
         }
       ]
     },
@@ -192,12 +341,16 @@
           "ref": "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
           "name": "DeepSeek V4.1 Flash",
           "training": "unknown",
-          "testedAt": "2026-12-29"
+          "testedAt": "2026-12-29",
+          "context": 1000000,
+          "images": true
         },
         {
           "ref": "orcarouter/z-ai/glm-5.3-flash-free",
           "name": "GLM 5.3 Flash",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1000000,
+          "images": true
         }
       ]
     },
@@ -215,146 +368,100 @@
         {
           "ref": "openrouter/z-ai/glm-5.3:free",
           "name": "GLM 5.3",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "openrouter/google/gemma-4-31b-it:free",
           "name": "Gemma 4 31B",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 262144,
+          "images": true
         },
         {
           "ref": "openrouter/nvidia/nemotron-3.5-super-vl:free",
           "name": "Nemotron 3.5 Super VL",
-          "training": "yes"
+          "training": "yes",
+          "context": 1000000,
+          "images": true
         },
         {
           "ref": "openrouter/prime-intellect/intellect-4:free",
           "name": "INTELLECT-4",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "openrouter/~recursive/flint-latest:free",
           "name": "Flint Latest",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "openrouter/recursive/flint-v1.1:free",
           "name": "Flint 1.1",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "openrouter/scaledown/toolcall:free",
           "name": "Toolcall",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1000000,
+          "images": false
         },
         {
           "ref": "openrouter/liquid/lfm-3-1.7b:free",
           "name": "LFM3-1.7B",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 262144,
+          "images": false
         },
         {
           "ref": "openrouter/particle-ai/particle-1:free",
           "name": "Particle-1",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1048576,
+          "images": true
         },
         {
           "ref": "openrouter/~z-ai/glm-latest:free",
           "name": "GLM Latest",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "openrouter/nvidia/nemotron-3.5-lightning:free",
           "name": "Nemotron 3.5 Lightning",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1000000,
+          "images": false
         },
         {
           "ref": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
           "name": "Nemotron 3 Ultra",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 1000000,
+          "images": false
         },
         {
           "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "name": "Nemotron 3 Nano Omni",
-          "training": "unknown"
+          "training": "unknown",
+          "context": 256000,
+          "images": true
         },
         {
           "ref": "openrouter/google/gemma-4-26b-a4b-it:free",
           "name": "Gemma 4 26B A4B",
-          "training": "unknown"
-        }
-      ]
-    },
-    {
-      "id": "nvidia",
-      "name": "NVIDIA",
-      "group": "sure",
-      "access": "key",
-      "keyUrl": "https://build.nvidia.com",
-      "models": [
-        {
-          "ref": "nvidia/z-ai/glm-5.3-flash",
-          "name": "GLM 5.3 Flash",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/moonshotai/kimi-k3.1-pro",
-          "name": "Kimi K3.1 Pro",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/minimaxai/minimax-m3.1-flash",
-          "name": "MiniMax M3.1 Flash",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "name": "Nemotron 3 Nano Omni",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-          "name": "Nemotron 3 Ultra 550B A55B",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
-          "name": "Nemotron 3.5 Bolt E4B",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
-          "name": "Nemotron 3.5 Lightning 30B A3B",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-          "name": "Nemotron 3.5 Super VL 120B A12B",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/poolside/laguna-xs-2.1",
-          "name": "Laguna XS 2.1",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/qwen/qwen4-35b-a3b",
-          "name": "Qwen4 35B-A3B",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/stepfun-ai/step-5-preview",
-          "name": "Step 5 Preview",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/thinkingmachines/inkling-2-mini",
-          "name": "Inkling 2 Mini",
-          "training": "yes"
-        },
-        {
-          "ref": "nvidia/thinkingmachines/inkling-2-small",
-          "name": "Inkling 2 Small",
-          "training": "yes"
+          "training": "unknown",
+          "context": 262144,
+          "images": true
         }
       ]
     },
@@ -372,22 +479,30 @@
         {
           "ref": "requesty/gemma-4-31b-it",
           "name": "Gemma 4 31B",
-          "training": "no"
+          "training": "no",
+          "context": 262144,
+          "images": true
         },
         {
           "ref": "requesty/nemotron-3.5-lightning-30b-a3b",
           "name": "Nemotron 3.5 Lightning",
-          "training": "yes"
+          "training": "yes",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "requesty/nemotron-3-ultra-550b-a55b",
           "name": "Nemotron 3 Ultra 550B A55B",
-          "training": "yes"
+          "training": "yes",
+          "context": 1048576,
+          "images": false
         },
         {
           "ref": "requesty/nemotron-3-nano-omni-30b-a3b-reasoning",
           "name": "Nemotron 3 Nano Omni 30B A3B Reasoning",
-          "training": "yes"
+          "training": "yes",
+          "context": 131072,
+          "images": true
         }
       ]
     },

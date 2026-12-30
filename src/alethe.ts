@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ButtonHTMLAttributes, ComponentType, InputHTMLAttributes, ReactNode } from 'react'
 
 /** The part of Alethe's plugin API 3 that Freeway uses. */
 
@@ -13,9 +13,43 @@ export type PluginStorage = {
   set: (key: string, value: unknown) => Promise<void>
 }
 
+/** Alethe's own components, which follow both of its visual styles. */
+export type PluginComponents = {
+  Button: ComponentType<
+    ButtonHTMLAttributes<HTMLButtonElement> & {
+      variant?: 'primary' | 'danger' | 'link'
+      size?: 'sm'
+    }
+  >
+  Dropdown: ComponentType<{
+    value: string
+    options: { value: string; label: string }[]
+    onChange: (value: string) => void
+    ariaLabel: string
+    disabled?: boolean
+  }>
+  Input: ComponentType<InputHTMLAttributes<HTMLInputElement>>
+  Modal: ComponentType<{ title: string; children: ReactNode; footer?: ReactNode; width?: number }>
+  Switch: ComponentType<{
+    checked: boolean
+    label: string
+    onChange: (next: boolean) => void
+    disabled?: boolean
+  }>
+}
+
 export type PluginContext = {
   registerView: (viewId: string, component: ComponentType) => Disposable
-  readonly ui: { toast: (toast: { title: string; body?: string }) => void }
+  /** `argument` is there when Alethe itself runs the command, and says what it is about. */
+  registerCommand: (commandId: string, run: (argument?: string) => void) => Disposable
+  readonly contributes: {
+    modal: (definition: { id: string; component: ComponentType }) => Disposable
+  }
+  readonly components: PluginComponents
+  readonly ui: {
+    toast: (toast: { title: string; body?: string }) => void
+    openModal: (modalId: string) => void
+  }
   registerMessages: (locale: Locale, messages: Record<string, string>) => Disposable
   t: Translate
   useT: () => Translate

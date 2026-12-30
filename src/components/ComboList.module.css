@@ -1,0 +1,83 @@
+.combo {
+  container-type: inline-size;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+}
+
+.model:not([data-state='current'], [data-state='ready'], [data-state='paused']) > :first-child,
+.model:not([data-state='current'], [data-state='ready'], [data-state='paused']) .name {
+  opacity: 0.55;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name,
+.source {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The source gives way first. */
+.name {
+  flex: 0 1 auto;
+}
+
+.source {
+  flex: 1 100 0;
+  color: var(--fg-faint);
+  font-size: 11px;
+}
+
+/* In a narrow panel the source goes under the name. */
+@container (max-width: 290px) {
+  .model {
+    height: 44px;
+  }
+
+  .names {
+    display: grid;
+    gap: 0;
+  }
+}
+
+/* Out of the way until the pointer or the keyboard gets to its row. */
+.only {
+  flex: none;
+  font-size: 11px;
+}
+
+.model:not(:hover, :focus-within) .only {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.key {
+  margin: 4px 0 10px;
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+.more {
+  margin-top: 6px;
+}

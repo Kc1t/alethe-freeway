@@ -1,0 +1,26 @@
+name: Community combos
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  combo:
+    if: >-
+      startsWith(github.event.issue.title, 'Combo: ') &&
+      github.event.issue.state == 'open' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/add-combo.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

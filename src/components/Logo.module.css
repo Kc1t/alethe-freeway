@@ -1,0 +1,52 @@
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.logo[data-size='tile'] {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.logo img,
+.mono,
+.letter {
+  width: 16px;
+  height: 16px;
+}
+
+.logo[data-size='tile'] :is(img, .mono, .letter) {
+  width: 22px;
+  height: 22px;
+}
+
+.logo img {
+  object-fit: contain;
+}
+
+.mono {
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--fg-muted);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.logo[data-size='tile'] .letter {
+  border: 0;
+  font-size: 18px;
+}

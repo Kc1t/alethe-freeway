@@ -1,0 +1,29 @@
+.share {
+  display: grid;
+  gap: 10px;
+}
+
+.share h3 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fields input {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.fields button {
+  height: 32px;
+  padding-block: 0;
+}
+
+.share .problem {
+  color: var(--status-waiting);
+}

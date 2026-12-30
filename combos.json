@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-30T12:56:46.000Z",
+  "combos": [
+    {
+      "name": {
+        "en": "No key needed",
+        "pt-BR": "Sem chave",
+        "zh-CN": "无需密钥"
+      },
+      "about": {
+        "en": "Answers right away, with no account.",
+        "pt-BR": "Responde na hora, sem criar conta.",
+        "zh-CN": "无需注册账号，马上就能用。"
+      },
+      "models": [
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/hy4-flash-free",
+        "opencode/muse-ember-1.1-free",
+        "opencode/mimo-v2.6-flash-free",
+        "kilo/kilo-auto/free",
+        "opencode/big-pickle"
+      ]
+    },
+    {
+      "name": {
+        "en": "Screenshot to code",
+        "pt-BR": "Print vira código",
+        "zh-CN": "截图变代码"
+      },
+      "about": {
+        "en": "All of them see images. Send a screenshot and ask for the screen.",
+        "pt-BR": "Todos leem imagem. Mande o print e peça a tela.",
+        "zh-CN": "全部支持识图。发送截图，让它写出界面。"
+      },
+      "models": [
+        "opencode/hy4-flash-free",
+        "opencode/muse-ember-1.1-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/qwen/qwen4-35b-a3b",
+        "requesty/gemma-4-31b-it"
+      ]
+    },
+    {
+      "name": {
+        "en": "Big project",
+        "pt-BR": "Projeto grande",
+        "zh-CN": "大型项目"
+      },
+      "about": {
+        "en": "Each one reads 1 million tokens at once.",
+        "pt-BR": "Cada um lê 1 milhão de tokens de uma vez.",
+        "zh-CN": "每个模型一次可读取 100 万 token。"
+      },
+      "models": [
+        "opencode/hy4-flash-free",
+        "opencode/muse-ember-1.1-free",
+        "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "openrouter/z-ai/glm-5.3:free",
+        "opencode/nemotron-3.5-super-vl-free"
+      ]
+    },
+    {
+      "name": {
+        "en": "NVIDIA only",
+        "pt-BR": "Só NVIDIA",
+        "zh-CN": "仅 NVIDIA"
+      },
+      "about": {
+        "en": "One free key works for all of them.",
+        "pt-BR": "Uma chave grátis serve para todos.",
+        "zh-CN": "一个免费密钥即可使用全部模型。"
+      },
+      "models": [
+        "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/qwen/qwen4-35b-a3b",
+        "nvidia/poolside/laguna-xs-2.1",
+        "nvidia/z-ai/glm-5.3-flash",
+        "nvidia/moonshotai/kimi-k3.1-pro"
+      ]
+    }
+  ]
+}

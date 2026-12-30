@@ -1,0 +1,16 @@
+/* The logos that do not fit go to a second line, which is out of sight. */
+.makers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 7px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.maker {
+  color: var(--fg);
+}
+
+.maker[data-dim] {
+  opacity: 0.3;
+}

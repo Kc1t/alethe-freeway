@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-30T00:00:00Z",
+  "combos": [
+    {
+      "name": { "en": "Keyless", "pt-BR": "Sem chave" },
+      "about": { "en": "Answers right away", "pt-BR": "Responde na hora" },
+      "models": ["opencode/deepseek-v4.1-flash-free", "opencode/big-pickle"]
+    },
+    { "name": "Reviews", "author": "ana", "models": ["opencode/big-pickle"] }
+  ]
+}

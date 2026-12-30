@@ -1,0 +1,29 @@
+.ask {
+  flex: none;
+  white-space: nowrap;
+}
+
+.state {
+  flex: none;
+  color: var(--fg-faint);
+  font-size: 11px;
+}
+
+.state[data-kind='current'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+}
+
+.state[data-kind='current']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-working);
+}
+
+.state[data-kind='paused'] {
+  color: var(--status-waiting);
+}

@@ -1,5 +1,5 @@
 import bundled from '../catalog.json'
-import { host } from './host'
+import { isRecord, loadPublished } from './published'
 
 export type Training = 'no' | 'yes' | 'unknown'
 export type Group = 'sure' | 'unsure' | 'over'
@@ -14,7 +14,16 @@ export type Reason =
   | 'oneRequest'
   | 'ownRouter'
 
-export type CatalogModel = { ref: string; name: string; training: Training; testedAt?: string }
+export type CatalogModel = {
+  ref: string
+  name: string
+  training: Training
+  testedAt?: string
+  /** How many tokens it reads at once. */
+  context?: number
+  /** Whether it sees images. */
+  images?: boolean
+}
 
 export type CatalogSource = {
   id: string
@@ -36,14 +45,7 @@ export type Catalog = {
   sources: CatalogSource[]
 }
 
-// The app's CSP lets a plugin reach api.github.com and no other public host.
-const CATALOG_URL = 'https://api.github.com/repos/Kc1t/alethe-freeway/contents/catalog.json'
-const CATALOG_TIMEOUT_MS = 8_000
-const CATALOG_MAX_AGE_MS = 6 * 60 * 60 * 1000
-const CACHE_KEY = 'catalog'
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null
+const MAX_AGE_MS = 6 * 60 * 60 * 1000
 
 export function isCatalog(value: unknown): value is Catalog {
   return (
@@ -67,30 +69,15 @@ export function isCatalog(value: unknown): value is Catalog {
 
 export const BUNDLED_CATALOG: Catalog = bundled as Catalog
 
-const newest = (a: Catalog, b: Catalog) =>
-  Date.parse(b.updatedAt) > Date.parse(a.updatedAt) ? b : a
+export const loadCatalog = (now = Date.now()): Promise<Catalog> =>
+  loadPublished(
+    { file: 'catalog.json', bundled: BUNDLED_CATALOG, isValid: isCatalog, maxAgeMs: MAX_AGE_MS },
+    now,
+  )
 
-/** The newest list available: from GitHub, from the last visit, or the one shipped with the plugin. */
-export async function loadCatalog(now = Date.now()): Promise<Catalog> {
-  const cached = await host().storage.get<{ at: number; catalog: unknown } | null>(CACHE_KEY, null)
-  const known = isCatalog(cached?.catalog)
-    ? newest(BUNDLED_CATALOG, cached.catalog)
-    : BUNDLED_CATALOG
-  if (cached && now - cached.at < CATALOG_MAX_AGE_MS) return known
-  try {
-    const response = await fetch(CATALOG_URL, {
-      headers: { Accept: 'application/vnd.github.raw+json' },
-      signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS),
-    })
-    const fresh: unknown = response.ok ? await response.json() : null
-    if (!isCatalog(fresh)) return known
-    await host().storage.set(CACHE_KEY, { at: now, catalog: fresh })
-    return newest(known, fresh)
-  } catch {
-    // Offline: the list that is already here keeps working.
-    return known
-  }
-}
+/** Whether a source works and asks for nothing but a free key. */
+export const takesKey = <T extends CatalogSource>(source: T): source is T & { keyUrl: string } =>
+  source.group === 'sure' && source.access === 'key' && source.keyUrl !== undefined
 
 export function findModel(catalog: Catalog, ref: string): CatalogModel | undefined {
   return catalog.sources.flatMap((source) => source.models).find((model) => model.ref === ref)

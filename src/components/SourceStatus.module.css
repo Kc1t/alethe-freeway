@@ -1,0 +1,30 @@
+.status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status[data-kind='ready'] {
+  color: var(--fg-muted);
+}
+
+.status[data-kind='paused'] {
+  color: var(--status-waiting);
+}
+
+.sign {
+  display: grid;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

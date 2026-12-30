@@ -1,0 +1,8 @@
+.problem {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--status-waiting-soft);
+}

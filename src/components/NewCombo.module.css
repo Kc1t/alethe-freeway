@@ -1,0 +1,91 @@
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.name {
+  display: flex;
+  gap: 8px;
+}
+
+.name input {
+  flex: 1;
+  min-width: 0;
+}
+
+.name button {
+  flex: none;
+  height: 32px;
+  padding-block: 0;
+}
+
+.models {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+  gap: 8px;
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 6px 0 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.model:hover {
+  background: var(--panel-hover);
+}
+
+.model[aria-pressed='true'] {
+  border-color: var(--border-strong);
+  background: var(--surface-card-selected);
+}
+
+.what {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.what > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.what > :last-child {
+  color: var(--fg-faint);
+  font-size: 11px;
+}
+
+/* Close to the edge, so the longest name still fits next to it. */
+.place,
+.sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: -4px;
+}
+
+.place {
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sign {
+  color: var(--fg-faint);
+}

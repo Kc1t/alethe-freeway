@@ -16,8 +16,13 @@ const ZEN_FREE_WITHOUT_SUFFIX = ['big-pickle']
 /** A price that is not given is not a price of zero, though `Number(null)` says so. */
 const isZero = (value) => value !== null && value !== '' && Number(value) === 0
 const takesTools = (model) => model.supported_parameters?.includes('tools') === true
+/** Kilo and OpenRouter describe a model the same way. */
+const gatewayFacts = (model) => ({
+  context: model.context_length,
+  images: model.architecture?.input_modalities?.includes('image'),
+})
 
-/** One reader per source: turns its public answer into `{ id, name, training? }`. */
+/** One reader per source: its public answer as `{ id, name, training?, context?, images? }`. */
 export const READERS = {
   opencode: {
     url: 'https://opencode.ai/zen/v1/models',
@@ -32,10 +37,11 @@ export const READERS = {
     read: ({ data }) =>
       data
         .filter((model) => model.isFree && takesTools(model))
-        .map(({ id, name, mayTrainOnYourPrompts }) => ({
-          id,
-          name,
-          training: mayTrainOnYourPrompts === false ? 'no' : 'yes',
+        .map((model) => ({
+          id: model.id,
+          name: model.name,
+          training: model.mayTrainOnYourPrompts === false ? 'no' : 'yes',
+          ...gatewayFacts(model),
         })),
   },
   openrouter: {
@@ -43,7 +49,7 @@ export const READERS = {
     read: ({ data }) =>
       data
         .filter((model) => model.id.endsWith(':free') && takesTools(model))
-        .map(({ id, name }) => ({ id, name })),
+        .map((model) => ({ id: model.id, name: model.name, ...gatewayFacts(model) })),
   },
   orcarouter: {
     url: 'https://api.orcarouter.ai/api/free-package/public',
@@ -81,6 +87,13 @@ const cleanName = (name) =>
     .replace(/\s*\(?\bfree\b\)?$/i, '')
     .trim()
 
+/** How much a model reads at once and whether it sees images. The source's own list comes first. */
+function withFacts(model, known) {
+  const context = model.context ?? known?.limit?.context
+  const images = model.images ?? known?.modalities?.input?.includes('image')
+  return { ...model, ...(context && { context }), ...(images !== undefined && { images }) }
+}
+
 /** The models of a source that are still on its list. */
 const stillLive = (source, live) => {
   const refs = new Set(live.map((model) => `${source.id}/${model.id}`))
@@ -91,8 +104,11 @@ const stillLive = (source, live) => {
 export function mergeModels(source, live) {
   const known = new Set(source.models.map(({ ref }) => ref))
   const added = new Map()
+  const facts = new Map()
   for (const model of live) {
     const ref = `${source.id}/${model.id}`
+    const { context, images } = model
+    facts.set(ref, { ...(context && { context }), ...(images !== undefined && { images }) })
     if (known.has(ref)) continue
     const name = cleanName(String(model.name ?? model.id))
     // Keyed by ref: a router may list one model once for each company that runs it.
@@ -102,9 +118,11 @@ export function mergeModels(source, live) {
   const worse = new Set(
     live.filter((model) => model.training === 'yes').map((model) => `${source.id}/${model.id}`),
   )
-  return [...stillLive(source, live), ...added.values()].map((model) =>
-    worse.has(model.ref) ? { ...model, training: 'yes' } : model,
-  )
+  return [...stillLive(source, live), ...added.values()].map((model) => ({
+    ...model,
+    ...facts.get(model.ref),
+    ...(worse.has(model.ref) && { training: 'yes' }),
+  }))
 }
 
 /**
@@ -142,7 +160,13 @@ export async function readLists() {
   const lists = Object.entries(READERS).map(async ([id, { url, read }]) => {
     try {
       const live = read(await fetchJson(url), modelsDev)
-      return [id, live.filter((model) => typeof model.id === 'string' && MODEL_ID.test(model.id))]
+      const known = modelsDev?.[id]?.models
+      return [
+        id,
+        live
+          .filter((model) => typeof model.id === 'string' && MODEL_ID.test(model.id))
+          .map((model) => withFacts(model, known?.[model.id])),
+      ]
     } catch (error) {
       console.warn(`${id}: ${error.message}`)
       return [id, []]

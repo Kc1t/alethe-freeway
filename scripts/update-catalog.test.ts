@@ -99,6 +99,38 @@ test('reads only free models that call tools', () => {
   expect(READERS.kilo.read({ data })).toEqual([{ id: 'a:free', name: 'A', training: 'yes' }])
 })
 
+test('says how much each model reads and whether it sees images', async () => {
+  const modelsDev = {
+    kilo: {
+      models: {
+        'kept:free': { limit: { context: 200_000 }, modalities: { input: ['text', 'image'] } },
+        'new:free': { limit: { context: 1 }, modalities: { input: ['text', 'image'] } },
+      },
+    },
+  }
+  const [kept] = JSON.parse(kiloList('kept:free')).data
+  const [fresh] = JSON.parse(kiloList('new:free')).data
+  // Its own list knows better than models.dev.
+  const known = {
+    ...fresh,
+    context_length: 1_000_000,
+    architecture: { input_modalities: ['text'] },
+  }
+  const body = JSON.stringify({ data: [kept, known] })
+  serve((url) => (url === READERS.kilo.url ? body : JSON.stringify(modelsDev)))
+  const { models } = mergeCatalog(catalog, await readLists(), NOW).sources[0]
+  expect(models[0]).toMatchObject({ ref: 'kilo/kept:free', context: 200_000, images: true })
+  expect(models[1]).toMatchObject({ ref: 'kilo/new:free', context: 1_000_000, images: false })
+})
+
+test('a model keeps what was known about it when models.dev is out', () => {
+  const [source, ...rest] = catalog.sources
+  const models = source.models.map((model) => ({ ...model, context: 9, images: true }))
+  const live = { kilo: [{ id: 'old:free' }, { id: 'kept:free' }] }
+  const before = { ...catalog, sources: [{ ...source, models }, ...rest] }
+  expect(mergeCatalog(before, live, NOW)).toBe(before)
+})
+
 test('new models do not make up for lost ones: when every id changes, the list is not trusted', () => {
   const live = { kilo: ['v2/old:free', 'v2/kept:free'].map((id) => ({ id, name: id })) }
   expect(mergeCatalog(catalog, live, NOW)).toBe(catalog)
