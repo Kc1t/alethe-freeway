@@ -15,10 +15,11 @@ const ZEN_FREE_WITHOUT_SUFFIX = ['big-pickle']
 /** Under ten billion parameters, which is too little to run a coding agent. */
 const TINY = /-\dB$/i
 /**
- * OpenCode does not know these: Alethe's `alethe-freeway.js` tells it their models. So the robot
- * drops a model of theirs that is gone, and people add a new one in both places.
+ * Alethe's `alethe-freeway.js` names the models of these: OpenCode does not know the first two, and
+ * Requesty has companies that charge for the same models. So the robot drops a model of theirs that
+ * is gone, and people add a new one in both places.
  */
-const DEFINED_BY_ALETHE = ['dahl', 'freeinference']
+const DEFINED_BY_ALETHE = ['dahl', 'freeinference', 'requesty']
 
 /** A price that is not given is not a price of zero, though `Number(null)` says so. */
 const isZero = (value) => value !== null && value !== '' && Number(value) === 0
@@ -118,7 +119,6 @@ export const READERS = {
           images: model.input_modalities?.includes('image'),
         })),
   },
-  reflection: freeOnModelsDev('reflection', 'yes'),
   zai: freeOnModelsDev('zai', 'no'),
 }
 

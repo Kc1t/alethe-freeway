@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T18:06:02.607Z",
+  "updatedAt": "2026-12-30T23:44:12.000Z",
   "order": [
     "opencode/deepseek-v4.1-flash-free",
     "opencode/hy4-flash-free",
@@ -411,6 +411,7 @@
           "ref": "openrouter/recursive/flint-v1.1:free",
           "name": "Flint 1.1",
           "training": "unknown",
+          "testedAt": "2026-12-30",
           "context": 262144,
           "images": false
         },
@@ -501,6 +502,7 @@
           "ref": "requesty/nemotron-3-ultra-550b-a55b",
           "name": "Nemotron 3 Ultra 550B A55B",
           "training": "yes",
+          "testedAt": "2026-12-30",
           "context": 1048576,
           "images": false
         },
@@ -528,6 +530,7 @@
           "ref": "dl/deepseek/deepseek-v4.1-flash-1214",
           "name": "DeepSeek V4.1 Flash",
           "training": "no",
+          "testedAt": "2026-12-30",
           "context": 262144,
           "images": true
         }
@@ -587,6 +590,7 @@
           "ref": "amd-tokenlab/DeepSeek-V4.1-Flash",
           "name": "DeepSeek V4.1 Flash",
           "training": "unknown",
+          "testedAt": "2026-12-30",
           "context": 1048576,
           "images": true
         },
@@ -617,24 +621,6 @@
           "training": "unknown",
           "context": 1048576,
           "images": true
-        }
-      ]
-    },
-    {
-      "id": "reflection",
-      "name": "Reflection",
-      "group": "sure",
-      "access": "key",
-      "keyUrl": "https://platform.reflection.ai",
-      "reason": "beta",
-      "docsUrl": "https://reflection.ai/legal/beta-pricing-information",
-      "models": [
-        {
-          "ref": "reflection/Beam-1.0-501B-A23B",
-          "name": "Beam 1.0 501B A23B",
-          "training": "yes",
-          "context": 1048576,
-          "images": false
         }
       ]
     },
@@ -690,6 +676,7 @@
           "ref": "zai/glm-4.6v-flash",
           "name": "GLM-4.6V-Flash",
           "training": "no",
+          "testedAt": "2026-12-30",
           "context": 131072,
           "images": true
         },
@@ -742,6 +729,16 @@
         "perMinute": 10,
         "perDay": 100
       },
+      "models": []
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "group": "unsure",
+      "access": "key",
+      "keyUrl": "https://platform.reflection.ai",
+      "reason": "beta",
+      "docsUrl": "https://reflection.ai/legal/beta-pricing-information",
       "models": []
     },
     {
