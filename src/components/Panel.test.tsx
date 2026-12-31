@@ -283,12 +283,6 @@ test.each([
   await open(host)
   expect(screen.getByRole('alert')).toHaveTextContent(why)
   expect(powerSwitch()).toBeDisabled()
-
-  await click(screen.getByRole('button', { name: 'opencode.install' }))
-
-  expect(host.invoke).toHaveBeenCalledWith('open_in_browser', {
-    target: 'https://opencode.ai/download',
-  })
 })
 
 test('an Alethe without the commands asks for an update', async () => {

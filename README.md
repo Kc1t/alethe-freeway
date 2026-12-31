@@ -31,7 +31,9 @@ click **Set up key** and paste it: it goes straight to OpenCode, which keeps it 
 
 - An Alethe version with the `opencode_freeway_*` commands and the plugin components `Button`,
   `Input`, `Modal` and `Switch`. Older ones show a message asking for an update.
-- OpenCode 2 or newer.
+- OpenCode 2 or newer. When it is missing or older, the panel has a button that installs or updates it
+  in Alethe's own window, where you see the command first. In an Alethe without the component
+  `AgentInstallButton`, the button opens the page of OpenCode.
 
 ## How it works
 

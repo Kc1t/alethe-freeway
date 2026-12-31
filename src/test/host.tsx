@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { vi } from 'vitest'
 
 import type { PluginComponents, PluginContext, Translate } from '../alethe'
@@ -40,7 +41,28 @@ export const runningState = (patch: Partial<FreewayState> = {}): FreewayState =>
   ...patch,
 })
 
+/** The window of Alethe, as far as a plugin can tell: it opens and it closes. */
+const AgentInstallButton: NonNullable<PluginComponents['AgentInstallButton']> = ({
+  agent,
+  isUpdate,
+  onOpenChange,
+}) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const show = (next: boolean) => {
+    setIsOpen(next)
+    onOpenChange?.(next)
+  }
+  const name = `${isUpdate ? 'update' : 'install'} ${agent}`
+  if (!isOpen) return <button onClick={() => show(true)}>{name}</button>
+  return (
+    <div role="dialog" aria-label={name}>
+      <button onClick={() => show(false)}>close</button>
+    </div>
+  )
+}
+
 const components: PluginComponents = {
+  AgentInstallButton,
   Button: ({ variant: _variant, size: _size, ...button }) => <button {...button} />,
   Input: (input) => <input {...input} />,
   Dropdown: ({ value, options, onChange, ariaLabel, disabled }) => (

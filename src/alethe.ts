@@ -15,6 +15,16 @@ export type PluginStorage = {
 
 /** Alethe's own components, which follow both of its visual styles. */
 export type PluginComponents = {
+  /**
+   * Opens the window that installs an agent, which has the words and the commands of Alethe. An
+   * Alethe from before it does not have it.
+   */
+  AgentInstallButton?: ComponentType<{
+    agent: string
+    isUpdate?: boolean
+    /** The installer stops if the button goes away while its window is open. */
+    onOpenChange?: (open: boolean) => void
+  }>
   Button: ComponentType<
     ButtonHTMLAttributes<HTMLButtonElement> & {
       variant?: 'primary' | 'danger' | 'link'
