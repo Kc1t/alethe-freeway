@@ -241,7 +241,9 @@ async function untilListed(source: string, status: FreewayStatus): Promise<Freew
     latest = await freewayStatus()
   }
   if (!latest.state) return latest
-  throw new Error('freeway_key_waiting')
+  // OpenCode takes the list of OpenRouter from the account, whose privacy settings may leave the
+  // free models out.
+  throw new Error(source === 'openrouter' ? 'freeway_key_filtered' : 'freeway_key_waiting')
 }
 
 async function rememberKey(source: string): Promise<void> {

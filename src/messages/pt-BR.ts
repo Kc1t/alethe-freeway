@@ -165,6 +165,8 @@ export const ptBR: Messages = {
   'error.freeway_key_not_saved': 'O OpenCode não salvou a chave. Tente novamente.',
   'error.freeway_key_waiting':
     'A chave foi salva, mas o OpenCode ainda não listou os modelos. Abra o OpenCode uma vez e volte aqui.',
+  'error.freeway_key_filtered':
+    'A chave foi salva, mas sua conta não lista nenhum dos modelos grátis. Confira as configurações de privacidade em openrouter.ai/settings/privacy.',
   'error.freeway_unknown_source':
     'Esta versão da Alethe ainda não aceita este provedor. Atualize a Alethe.',
   'error.freeway_none_private':

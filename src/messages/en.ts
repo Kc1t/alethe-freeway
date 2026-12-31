@@ -161,6 +161,8 @@ export const en = {
   'error.freeway_key_not_saved': 'OpenCode did not save the key. Try again.',
   'error.freeway_key_waiting':
     'The key is saved, but OpenCode has not listed its models yet. Open OpenCode once and come back.',
+  'error.freeway_key_filtered':
+    'The key is saved, but your account does not list any of the free models. Check its privacy settings at openrouter.ai/settings/privacy.',
   'error.freeway_unknown_source':
     'This version of Alethe does not support this provider yet. Update Alethe.',
   'error.freeway_none_private':

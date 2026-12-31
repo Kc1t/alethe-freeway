@@ -16,6 +16,7 @@ const KNOWN_ERRORS = [
   'freeway_key_refused',
   'freeway_key_not_saved',
   'freeway_key_waiting',
+  'freeway_key_filtered',
   'freeway_unknown_source',
 ]
 

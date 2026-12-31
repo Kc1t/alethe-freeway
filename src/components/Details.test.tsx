@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from '@testing-library/react'
+import { act, cleanup, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { BUNDLED_CATALOG, type Reason } from '../catalog'
@@ -50,6 +50,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.unstubAllGlobals()
 })
 
@@ -171,6 +172,17 @@ test('a key can be saved from the page of its source', async () => {
   // The combo stays in use, and now it has that model too.
   expect(host.setup()).toEqual(OPEN)
   expect(use(model!.ref)).toBeEnabled()
+})
+
+test('a key of OpenRouter that lists nothing free points to the settings of the account', async () => {
+  vi.useFakeTimers()
+  await openSource(running(), 'OpenRouter')
+
+  await saveKey('sk-or-example', keyField('OpenRouter'))
+  await act(() => vi.advanceTimersByTimeAsync(15_000))
+
+  expect(details().getByRole('alert')).toHaveTextContent('error.freeway_key_filtered')
+  expect(keyField('OpenRouter')).toBeInTheDocument()
 })
 
 test('a key for a source that the combo does not have leaves its private mode alone', async () => {

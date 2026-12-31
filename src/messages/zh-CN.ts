@@ -160,6 +160,8 @@ export const zhCN: Messages = {
   'error.freeway_key_not_saved': 'OpenCode 没有保存密钥，请重试。',
   'error.freeway_key_waiting':
     '密钥已保存，但 OpenCode 尚未列出其模型。请打开一次 OpenCode 再回来。',
+  'error.freeway_key_filtered':
+    '密钥已保存，但你的账户没有列出任何免费模型。请在 openrouter.ai/settings/privacy 检查隐私设置。',
   'error.freeway_unknown_source': '此版本的 Alethe 尚不支持该供应商，请更新 Alethe。',
   'error.freeway_none_private': '目前列表中没有免费模型承诺不会用你的代码训练。',
   'error.freeway_empty_combo': '此组合没有可用的模型。',
