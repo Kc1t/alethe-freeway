@@ -15,6 +15,7 @@ import {
   open,
   openCombo,
   rows,
+  said,
   saveKey,
   serve,
   setUp,
@@ -53,7 +54,7 @@ const orderSent = (host: HostMock) => {
   return sent?.combos.find(({ id }) => id === sent.active)?.order
 }
 /** The combo as the panel shows it: each model with its source and what stands in its way. */
-const combo = () => screen.getAllByRole('listitem').map((item) => item.textContent)
+const combo = () => screen.getAllByRole('listitem').map(said)
 const line = (ref: string, state = 'model.only') => {
   const source = BUNDLED_CATALOG.sources.find(({ id }) => ref.startsWith(`${id}/`))!
   return `${nameOf(ref)}${source.name}${state}`
@@ -116,9 +117,7 @@ test('starts on the easiest combo, with the model in use and the keys that are m
   await open(createHostMock(offStatus({ enabled: true, state }), OPEN))
 
   expect(notice()).toBeNull()
-  expect(picked()).toHaveTextContent(
-    `combo.recommended${text('combo.ready', { ready: 2, count: 8 })}`,
-  )
+  expect(said(picked())).toBe(`combo.recommended${text('combo.ready', { ready: 2, count: 8 })}`)
   const { order } = BUNDLED_CATALOG
   expect(combo()).toHaveLength(8)
   expect(combo().slice(0, 2)).toEqual([line(DEEPSEEK, 'now.using'), line(HY4)])
@@ -148,7 +147,7 @@ test('every combo is in view, with how much of it can answer', async () => {
   const host = createHostMock(offStatus({ enabled: true, state: runningState() }), WITH_WORK)
   await open(host)
 
-  expect(choices().map((item) => item.textContent)).toEqual([
+  expect(choices().map(said)).toEqual([
     `combo.recommended${text('combo.ready', { ready: 2, count: 8 })}`,
     `Work${text('source.ready', { count: 2 })}`,
   ])

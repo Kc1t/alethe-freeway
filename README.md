@@ -60,7 +60,9 @@ name, the description and the models of the combo, never a key, and you confirm 
 
 [`catalog.json`](catalog.json) is what the panel shows. `scripts/update-catalog.mjs` adds and removes
 models from the public lists; people decide the group of a provider, the order and what is known about
-training. To suggest a provider, open an issue with the page that states its free limits.
+training. The panel lists the models with a `testedAt`, the day when one did a small coding task with
+tools in OpenCode. A search also finds the others, marked as not tested. To suggest a provider, open an
+issue with the page that states its free limits.
 
 ## Community combos
 

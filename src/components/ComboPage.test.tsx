@@ -13,6 +13,7 @@ import {
   keyField,
   nameOf,
   nav,
+  NVIDIA,
   open,
   openCombo,
   row,
@@ -261,11 +262,33 @@ test('any model can go in a combo, which skips it until it can be used', async (
   expect(orderOf(host, 'work')).toEqual([HY4, DEEPSEEK, KEYED])
 })
 
+test('a combo takes a model that we did not test, once a search asks for it', async () => {
+  const work = { ...WORK, isPrivate: false }
+  const host = running({ ...OPEN, combos: [...OPEN.combos, work], active: 'work' })
+  await openCombo(host)
+  await click(button('combo.add'))
+  const { ref } = NVIDIA.models.find(({ testedAt }) => !testedAt)!
+  await click(sourceButton('NVIDIA'))
+  expect(details().queryByTitle(ref)).not.toBeInTheDocument()
+
+  await type(details().getByLabelText('combo.search'), `nvidia ${nameOf(ref)}`)
+  expect(row(ref)).toHaveTextContent('tested.no')
+  await click(within(row(ref)).getByRole('button', { name: /^combo\.addNamed/ }))
+  await settle()
+
+  expect(orderOf(host, 'work')).toEqual([HY4, DEEPSEEK, ref])
+})
+
 test('adding to our list or taking from it makes a combo of its own', async () => {
   const host = running(OPEN)
   await openCombo(host)
 
-  await click(button(text('combo.remove', { model: nameOf(KEYED) })))
+  await click(
+    // Two providers of the combo may have the same model.
+    within(row(KEYED)).getByRole('button', {
+      name: text('combo.remove', { model: nameOf(KEYED) }),
+    }),
+  )
   await click(button('combo.add'))
   await type(details().getByLabelText('combo.search'), 'pickle')
   await click(button(text('combo.addNamed', { model: nameOf(PICKLE) })))

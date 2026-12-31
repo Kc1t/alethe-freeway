@@ -20,8 +20,8 @@ type Props = {
 }
 
 /**
- * Every model that a combo does not have yet, to put at its end. One that cannot be used now can go
- * in too: the combo skips it until it can.
+ * The models that a combo does not have yet, to put at its end. One that cannot be used now can go
+ * in too, because the combo skips it until it can, and so can one that only the search finds.
  */
 export function AddModels({ combo, refs, freeway, onOpen }: Props) {
   const { Button, Input } = host().components

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T12:56:46.000Z",
+  "updatedAt": "2026-12-31T00:49:05.000Z",
   "combos": [
     {
       "name": {
@@ -37,9 +37,7 @@
         "opencode/hy4-flash-free",
         "opencode/muse-ember-1.1-free",
         "opencode/deepseek-v4.1-flash-free",
-        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "nvidia/qwen/qwen4-35b-a3b",
-        "requesty/gemma-4-31b-it"
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
       ]
     },
     {
@@ -58,7 +56,6 @@
         "opencode/muse-ember-1.1-free",
         "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
         "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "openrouter/z-ai/glm-5.3:free",
         "opencode/nemotron-3.5-super-vl-free"
       ]
     },
@@ -75,11 +72,7 @@
       },
       "models": [
         "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "nvidia/qwen/qwen4-35b-a3b",
-        "nvidia/poolside/laguna-xs-2.1",
-        "nvidia/z-ai/glm-5.3-flash",
-        "nvidia/moonshotai/kimi-k3.1-pro"
+        "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
       ]
     }
   ]

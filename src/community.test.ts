@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { BUNDLED_CATALOG } from './catalog'
+import { BUNDLED_CATALOG, findModel } from './catalog'
 import {
   BUNDLED_COMMUNITY,
   isCommunity,
@@ -36,9 +36,11 @@ test('Alethe takes every combo in combos.json, and ours are in every language', 
     // The limits of `is_combo` in Alethe's opencode_freeway.rs.
     for (const { name } of offers) expect(name).toMatch(/^\P{C}{1,60}$/u)
   }
-  for (const { name, about } of list.combos.filter(({ author }) => !author)) {
+  for (const { name, about, models } of list.combos.filter(({ author }) => !author)) {
     expect(Object.keys(name)).toEqual(locales)
     expect(Object.keys(about ?? {})).toEqual(locales)
+    // Whoever shares a combo picks what they like. Ours only have what we tested.
+    for (const ref of models) expect(findModel(BUNDLED_CATALOG, ref)?.testedAt, ref).toBeDefined()
   }
 })
 

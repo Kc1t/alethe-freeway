@@ -39,7 +39,9 @@ export function SourcePage({ source, freeway, combo, onOpen }: Props) {
   const facts = [
     t(`access.${access}`),
     ...LIMITS.flatMap((key) => (limits?.[key] ? [t(`limits.${key}`, { count: limits[key] })] : [])),
-    ...(rows.length > 0 && !rows.some(({ testedAt }) => testedAt) ? [t('tested.none')] : []),
+    ...(source.models.length > 0 && !source.models.some(({ testedAt }) => testedAt)
+      ? [t('tested.none')]
+      : []),
   ]
 
   return (

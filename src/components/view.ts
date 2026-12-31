@@ -25,11 +25,15 @@ export const isReady = (row: ModelRow): boolean => standing(row) === 0
 
 export const isUsable = (row: ModelRow): boolean => standing(row) < 2
 
+/** What the lists show: the models that did our test, and the one in use. A search finds the rest. */
+export const isShown = ({ testedAt, state }: ModelRow): boolean =>
+  testedAt !== undefined || state.kind === 'current'
+
 export type SourceState =
   | { kind: 'ready'; count: number }
   | { kind: 'paused'; backAt: number }
   | { kind: 'blocked' | 'needsKey' | 'missing' | 'notSetUp' }
-  /** Nothing free to use there: only the reason is worth reading. */
+  /** Nothing free to use there, or nothing that we tested: only the reason is worth reading. */
   | { kind: 'none' }
 
 export type SourceView = CatalogSource & { rows: ModelRow[]; state: SourceState }
@@ -43,8 +47,9 @@ export type Notice =
   | { kind: 'empty' }
 
 function stateOfSource(source: CatalogSource, rows: ModelRow[], needsKey: boolean): SourceState {
-  if (rows.length === 0) return { kind: 'none' }
+  if (source.models.length === 0) return { kind: 'none' }
   if (needsKey) return { kind: 'needsKey' }
+  if (rows.length === 0) return { kind: 'none' }
   const usable = rows.filter(isReady)
   if (usable.length > 0) return { kind: 'ready', count: usable.length }
   const waits = rows.flatMap(({ state }) => (state.kind === 'paused' ? [state.backAt] : []))
@@ -113,7 +118,7 @@ export function viewOf(snapshot: Snapshot, now: number) {
   }
 
   const sources: SourceView[] = catalog.sources.map((source) => {
-    const rows = source.models.map(({ ref }) => rowOf(ref))
+    const rows = source.models.map(({ ref }) => rowOf(ref)).filter(isShown)
     return { ...source, rows, state: stateOfSource(source, rows, needsKey(source)) }
   })
 
@@ -176,9 +181,10 @@ export function bySource(rows: readonly ModelRow[]): SourceRows[] {
   return [...groups.values()]
 }
 
-/** Models whose name, maker or source has every word of the search. */
+/** Models whose name, maker or source has every word of the search. Without one, those to show. */
 export function search(rows: readonly ModelRow[], term: string): ModelRow[] {
   const words = term.toLowerCase().split(/\s+/).filter(Boolean)
+  if (words.length === 0) return rows.filter(isShown)
   return rows.filter(({ ref, name, sourceName }) => {
     const text = `${ref} ${name} ${sourceName}`.toLowerCase()
     return words.every((word) => text.includes(word))

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { vi } from 'vitest'
 
-import { BUNDLED_CATALOG, type Catalog } from '../catalog'
+import { BUNDLED_CATALOG, type Catalog, type CatalogSource } from '../catalog'
 import type { SharedCombo } from '../community'
 import { Details } from '../components/Details'
 import { Panel } from '../components/Panel'
@@ -74,9 +74,20 @@ const sourceButtons = (inside = screen.getByRole('dialog')) => [
   ...inside.querySelectorAll<HTMLElement>('th > button[aria-expanded]'),
 ]
 
+/** What an element says, without the letter that stands in for a logo we do not have. */
+export function said(element: HTMLElement): string {
+  const copy = element.cloneNode(true) as HTMLElement
+  for (const sign of copy.querySelectorAll('[aria-hidden]')) sign.remove()
+  return copy.textContent
+}
+
 /** A text the way the mocked host writes it. */
 export const text = (key: string, params: Record<string, string | number>) =>
   `${key} ${JSON.stringify(params)}`
+
+/** The models that did our test, which are the ones that show up before a search. */
+export const testedIn = (sources: readonly CatalogSource[]) =>
+  sources.flatMap(({ models }) => models).filter(({ testedAt }) => testedAt)
 
 export const nameOf = (ref: string): string =>
   BUNDLED_CATALOG.sources.flatMap(({ models }) => models).find((model) => model.ref === ref)!.name

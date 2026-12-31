@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T23:44:12.000Z",
+  "updatedAt": "2026-12-31T00:49:05.000Z",
   "order": [
     "opencode/deepseek-v4.1-flash-free",
     "opencode/hy4-flash-free",
     "opencode/muse-ember-1.1-free",
     "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
     "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
-    "openrouter/z-ai/glm-5.3:free",
-    "requesty/gemma-4-31b-it",
+    "openrouter/recursive/flint-v1.1:free",
+    "requesty/nemotron-3-ultra-550b-a55b",
     "kilo/kilo-auto/free",
     "opencode/big-pickle",
     "freellmapi/auto",
@@ -147,6 +147,7 @@
           "ref": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
           "name": "Nemotron 3 Ultra 550B A55B",
           "training": "yes",
+          "testedAt": "2026-12-30",
           "context": 1000000,
           "images": false
         },
@@ -168,6 +169,7 @@
           "ref": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
           "name": "Nemotron 3.5 Super VL 120B A12B",
           "training": "yes",
+          "testedAt": "2026-12-30",
           "context": 1048576,
           "images": true
         },
@@ -549,6 +551,7 @@
           "ref": "dahl/deepseek-ai/DeepSeek-V4-Flash-0731",
           "name": "DeepSeek V4 Flash",
           "training": "unknown",
+          "testedAt": "2026-11-29",
           "context": 400000,
           "images": false
         },
@@ -556,6 +559,7 @@
           "ref": "dahl/zai-org/GLM-5.3-Flash",
           "name": "GLM 5.3 Flash",
           "training": "unknown",
+          "testedAt": "2026-11-29",
           "context": 400000,
           "images": false
         },
@@ -563,6 +567,7 @@
           "ref": "dahl/MiniMaxAI/MiniMax-M2.7",
           "name": "MiniMax M2.7",
           "training": "unknown",
+          "testedAt": "2026-11-29",
           "context": 180000,
           "images": false
         }
@@ -620,45 +625,6 @@
           "name": "Qwen4 35B-A3B",
           "training": "unknown",
           "context": 1048576,
-          "images": true
-        }
-      ]
-    },
-    {
-      "id": "freeinference",
-      "name": "FreeInference",
-      "group": "sure",
-      "access": "key",
-      "keyUrl": "https://freeinference.org",
-      "reason": "research",
-      "docsUrl": "https://doc.freeinference.org/models",
-      "models": [
-        {
-          "ref": "freeinference/glm-5.3-flash",
-          "name": "GLM 5.3 Flash",
-          "training": "yes",
-          "context": 1000000,
-          "images": true
-        },
-        {
-          "ref": "freeinference/deepseek-v4-flash",
-          "name": "DeepSeek V4 Flash",
-          "training": "yes",
-          "context": 1000000,
-          "images": false
-        },
-        {
-          "ref": "freeinference/qwen4-35b-a3b",
-          "name": "Qwen4 35B A3B",
-          "training": "yes",
-          "context": 1048576,
-          "images": true
-        },
-        {
-          "ref": "freeinference/qwen3.6-35b",
-          "name": "Qwen3.6 35B",
-          "training": "yes",
-          "context": 262144,
           "images": true
         }
       ]

@@ -15,7 +15,7 @@ import { Problem } from './Problem'
 import { SourcePage } from './SourcePage'
 import { SourceStatus } from './SourceStatus'
 import { useFreeway, type Freeway } from './useFreeway'
-import { search, type SourceView } from './view'
+import { isShown, search, type SourceView } from './view'
 
 const WIDTH = 1040
 /** The groups of providers that a word sets apart, below the ones to count on. */
@@ -76,12 +76,12 @@ export function Details() {
               <button
                 type="button"
                 className={styles.page}
-                aria-current={showsModels ? 'page' : undefined}
+                aria-current={!searching && showsModels ? 'page' : undefined}
                 onClick={() => open({ kind: 'models' })}
               >
                 <Logo icon="list" name="" />
                 <span>{t('models.all')}</span>
-                <span className={styles.count}>{models.length}</span>
+                <span className={styles.count}>{models.filter(isShown).length}</span>
               </button>
             </section>
             {listed.length > 0 && (

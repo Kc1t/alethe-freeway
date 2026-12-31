@@ -22,7 +22,7 @@ type Columns = {
 type Props = {
   rows: readonly ModelRow[]
   freeway: Freeway
-  /** On the page of a source its name would repeat; there each model says when we tested it. */
+  /** On the page of a source its name would repeat; there each model says when it was tested. */
   inSource?: boolean
   /** Numbers the rows and lets them change places. */
   reorder?: Reorder
@@ -140,7 +140,9 @@ export function ModelLine({
       {hasSource && <td className={styles.source}>{row.sourceName}</td>}
       {hasTests && (
         <td className={styles.extra}>
-          {row.testedAt && day(`${row.testedAt}T12:00`, { day: '2-digit', month: '2-digit' })}
+          {row.testedAt
+            ? day(`${row.testedAt}T12:00`, { day: '2-digit', month: '2-digit' })
+            : t('tested.no')}
         </td>
       )}
       <td className={styles.number}>{row.context && compact(row.context)}</td>

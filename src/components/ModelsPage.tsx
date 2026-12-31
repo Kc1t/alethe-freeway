@@ -7,7 +7,7 @@ import type { Freeway } from './useFreeway'
 import type { ModelRow } from './view'
 
 type Props = {
-  /** Every model, or the ones that the search found. */
+  /** The models that we tested, or the ones that the search found. */
   rows: readonly ModelRow[]
   isSearch: boolean
   freeway: Freeway
@@ -22,8 +22,11 @@ export function ModelsPage({ rows, isSearch, freeway, onOpen }: Props) {
       <header className={page.head}>
         <Logo size="tile" icon="list" name="" />
         <div className={page.title}>
-          <h2>{t('models.title')}</h2>
-          <p>{t('models.about', { combo: comboName(active) })}</p>
+          <h2>{t(isSearch ? 'models.found' : 'models.title')}</h2>
+          <p>
+            {t('models.about', { combo: comboName(active) })}
+            {!isSearch && ` ${t('models.others')}`}
+          </p>
         </div>
       </header>
       {rows.length === 0 ? (

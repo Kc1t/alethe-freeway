@@ -22,6 +22,7 @@ import {
   setUp,
   sourceButton,
   sources,
+  testedIn,
   text,
   type,
 } from '../test/app'
@@ -159,7 +160,7 @@ test('a key saved here still counts while Freeway is off', async () => {
 })
 
 test('a key can be saved from the page of its source', async () => {
-  const [model] = BUNDLED_CATALOG.sources.find(({ id }) => id === 'openrouter')!.models
+  const [model] = testedIn(BUNDLED_CATALOG.sources.filter(({ id }) => id === 'openrouter'))
   const host = createHostMock()
   acceptKeys(host, offStatus({ state: runningState({ models: [{ ref: model!.ref, name: '' }] }) }))
   await openSource(host, 'OpenRouter')
@@ -202,18 +203,19 @@ test('the search looks in every source and a click on one leaves it', async () =
   expect(details().getByRole('heading', { name: 'NVIDIA' })).toBeInTheDocument()
 })
 
-test('every model is on one page, under its source, with what can be used now first', async () => {
+test('every tested model is on one page, under its source, with what can be used first', async () => {
   const host = running()
   await open(host)
-  const all = BUNDLED_CATALOG.sources.flatMap(({ models }) => models)
-  await click(screen.getByRole('button', { name: text('details.open', { count: all.length }) }))
+  const count = testedIn(BUNDLED_CATALOG.sources).length
+  await click(screen.getByRole('button', { name: text('details.open', { count }) }))
 
   expect(details().getByRole('heading', { name: 'models.title' })).toBeInTheDocument()
   expect(nav().getByRole('button', { name: /^models\.all/ })).toHaveAttribute(
     'aria-current',
     'page',
   )
-  const named = BUNDLED_CATALOG.sources.filter((source) => source.models.length > 0)
+  expect(nav().getByRole('button', { name: /^models\.all/ })).toHaveTextContent(String(count))
+  const named = BUNDLED_CATALOG.sources.filter((source) => testedIn([source]).length > 0)
   expect(sources().sort()).toEqual(named.map(({ name }) => name).sort())
   expect(sources()[0]).toBe('OpenCode Zen')
   expect(rows().slice(0, 3)).toEqual([DEEPSEEK, HY4, PICKLE].map(nameOf))
@@ -229,7 +231,7 @@ test('a source with nothing to use starts closed and says why only once', async 
   const nvidia = () => sourceButton('NVIDIA')
   const zen = () => sourceButton('OpenCode Zen')
   expect(nvidia()).toHaveAttribute('aria-expanded', 'false')
-  expect(nvidia()).toHaveTextContent(text('source.ready', { count: NVIDIA.models.length }))
+  expect(nvidia()).toHaveTextContent(text('source.ready', { count: testedIn([NVIDIA]).length }))
   expect(zen()).toHaveAttribute('aria-expanded', 'true')
 
   await click(nvidia())
@@ -239,6 +241,49 @@ test('a source with nothing to use starts closed and says why only once', async 
   await click(zen())
   expect(details().queryByTitle(HY4)).not.toBeInTheDocument()
   expect(details().queryByTitle(KILO)).not.toBeInTheDocument()
+})
+
+test('a model that we did not test only turns up in a search, which says so', async () => {
+  const models = NVIDIA.models.map(({ ref, name }) => ({ ref, name }))
+  await openSource(running({ state: runningState({ models }) }), 'NVIDIA')
+  const untested = NVIDIA.models.filter(({ testedAt }) => !testedAt).map(({ ref }) => ref)
+  const shown = () => untested.filter((ref) => details().queryByTitle(ref))
+  expect(untested).not.toEqual([])
+  expect(row(KEYED)).toHaveTextContent(/\d{2}\/\d{2}/)
+  expect(shown()).toEqual([])
+
+  await click(nav().getByRole('button', { name: /^models\.all/ }))
+  expect(row(KEYED)).toHaveTextContent(/\d{2}\/\d{2}/)
+  expect(shown()).toEqual([])
+
+  await type(details().getByLabelText('details.search'), 'nvidia')
+  expect(details().getByRole('heading', { name: 'models.found' })).toBeInTheDocument()
+  // That entry only counts the tested ones, and the search is not one of its pages.
+  expect(nav().getByRole('button', { name: /^models\.all/ })).not.toHaveAttribute('aria-current')
+  expect(shown()).toEqual(untested)
+  for (const ref of untested) expect(row(ref)).toHaveTextContent('tested.no')
+})
+
+test('the model in use is in the lists even if we did not test it', async () => {
+  const { ref, name } = NVIDIA.models.find(({ testedAt }) => !testedAt)!
+  const state = runningState({ current: ref, effective: ref, models: [{ ref, name }] })
+  await openSource(running({ state }), 'NVIDIA')
+  expect(row(ref)).toHaveTextContent('now.using')
+
+  await click(nav().getByRole('button', { name: /^models\.all/ }))
+  expect(row(ref)).toHaveTextContent('now.using')
+})
+
+test('a source with nothing tested still asks for its key', async () => {
+  const models = NVIDIA.models.map(({ testedAt: _testedAt, ...model }) => model)
+  serve({
+    order: [DEEPSEEK],
+    sources: BUNDLED_CATALOG.sources.map((it) => (it.id === 'nvidia' ? { ...it, models } : it)),
+  })
+  await openSource(running(), 'NVIDIA')
+  expect(details().getByText(/tested\.none/)).toBeInTheDocument()
+  expect(keyField()).toBeInTheDocument()
+  expect(details().queryByText('key.saved')).not.toBeInTheDocument()
 })
 
 test('a model without its key leads to where the key goes', async () => {

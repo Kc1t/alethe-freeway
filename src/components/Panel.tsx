@@ -7,6 +7,7 @@ import { ComboList } from './ComboList'
 import { Now } from './Now'
 import styles from './Panel.module.css'
 import { useFreeway } from './useFreeway'
+import { isShown } from './view'
 
 const POLL_MS = 5_000
 
@@ -42,7 +43,7 @@ export function Panel() {
             className={styles.all}
             onClick={() => openDetails({ kind: 'models' })}
           >
-            {t('details.open', { count: modelsFor(active).length })}
+            {t('details.open', { count: modelsFor(active).filter(isShown).length })}
           </Button>
         </section>
       </div>

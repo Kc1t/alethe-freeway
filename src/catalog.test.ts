@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { BUNDLED_CATALOG, findModel, isCatalog, loadCatalog, orderFor } from './catalog'
+import { modelsOf, RECOMMENDED } from './combos'
 import { bindHost } from './host'
 import { en } from './messages/en'
 import { createHostMock } from './test/host'
@@ -25,6 +26,11 @@ test('the list shipped with the plugin is valid and only orders models it descri
   for (const { reason } of BUNDLED_CATALOG.sources) {
     if (reason) expect(en).toHaveProperty([`reason.${reason}`])
   }
+})
+
+test('the recommended combo only has models that we tested', () => {
+  for (const ref of modelsOf(BUNDLED_CATALOG, RECOMMENDED))
+    expect(findModel(BUNDLED_CATALOG, ref)?.testedAt, ref).toBeDefined()
 })
 
 test('Alethe accepts every model of the list and the length of its order', () => {

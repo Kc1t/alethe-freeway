@@ -31,7 +31,7 @@ export function ModelsBySource({ rows, freeway, isSearch, onAskKey, children }: 
 
   return (
     <table className={styles.table}>
-      <ModelColumns freeway={freeway} />
+      <ModelColumns freeway={freeway} hasTests />
       {bySource(rows).map(({ id, name, rows: models }) => {
         const [first] = models
         const count = models.length
@@ -45,7 +45,7 @@ export function ModelsBySource({ rows, freeway, isSearch, onAskKey, children }: 
         return (
           <tbody key={id}>
             <tr className={styles.group}>
-              <th scope="rowgroup" colSpan={4}>
+              <th scope="rowgroup" colSpan={5}>
                 <button type="button" aria-expanded={isOpen} onClick={() => toggle(id)}>
                   <Icon name="open" size={12} />
                   <Logo mark={sourceMark(id)} name={name} />
@@ -61,7 +61,7 @@ export function ModelsBySource({ rows, freeway, isSearch, onAskKey, children }: 
             </tr>
             {isOpen &&
               models.map((row) => (
-                <ModelLine key={row.ref} row={row} freeway={freeway}>
+                <ModelLine key={row.ref} row={row} freeway={freeway} hasTests>
                   {children(row, why !== null)}
                 </ModelLine>
               ))}
